@@ -63,7 +63,7 @@ p,span,b,div,small{overflow-wrap:break-word}
 .preview-bar{display:flex;background:var(--field-2);padding-top:env(safe-area-inset-top)}
 .preview-switch{flex:1;font-size:.8rem;text-align:center;padding:8px 10px;color:var(--on-field-2);text-decoration:none}
 .preview-reset{min-height:0;padding:0 14px;font-size:.78rem;font-weight:500;color:var(--on-field-2);border-left:1px solid rgba(255,255,255,.18);border-radius:0}
-header{position:relative;z-index:7;background:var(--field);color:var(--on-field);padding-top:env(safe-area-inset-top);view-transition-name:topbar}
+header{position:relative;z-index:7;background:var(--field);color:var(--on-field);padding-top:env(safe-area-inset-top)}
 .preview-bar+#app header{padding-top:0}
 .bar,.wrap{max-width:1100px;width:calc(100% - 32px);margin:0 auto}
 .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -73,7 +73,7 @@ header{position:relative;z-index:7;background:var(--field);color:var(--on-field)
 .city{display:flex;align-items:center;gap:5px;font-size:.9rem;color:var(--on-field-2)}
 div.demo{background:var(--field);color:var(--on-field-2);font-size:.8rem;text-align:center;padding:0 16px 6px}
 .notice{display:flex;width:100%;min-height:40px;border-radius:0;background:var(--warn-soft);color:var(--warn);font-size:.86rem}
-.lead{background:var(--field);color:#fff;padding:8px 0 24px;view-transition-name:lead}
+.lead{background:var(--field);color:#fff;padding:8px 0 24px}
 .lead h1{color:#fff}
 .sub{color:var(--on-field-2);font-size:.92rem;margin-top:8px}
 .sub b{color:#fff;font-variant-numeric:tabular-nums}
@@ -97,7 +97,7 @@ div.demo{background:var(--field);color:var(--on-field-2);font-size:.8rem;text-al
 .splash{min-height:100vh;display:grid;place-content:center;text-align:center;color:var(--on-field-2)}
 .splash .mark{width:64px;height:64px;margin:0 auto 14px;animation:pop .7s var(--ease) both}
 .pricebar{position:fixed;z-index:8;top:0;left:0;right:0;display:block;min-height:0;border-radius:0;padding-top:env(safe-area-inset-top);background:var(--field);color:#fff;font-weight:400;text-align:left;
- transform:translateY(-102%);transition:transform .42s var(--ease);view-transition-name:pricebar;box-shadow:0 6px 20px -10px rgba(13,27,76,.6)}
+ transform:translateY(-102%);transition:transform .42s var(--ease);box-shadow:0 6px 20px -10px rgba(13,27,76,.6)}
 .pricebar:active:not(:disabled){transform:translateY(0)}
 .pricebar .wrap{height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .pb-sum{color:var(--on-field-2);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -105,7 +105,7 @@ div.demo{background:var(--field);color:var(--on-field-2);font-size:.8rem;text-al
 body.scrolled .pricebar{transform:none}
 
 /* стена из плиток */
-main{display:block;view-transition-name:page}
+main{display:block}
 .lead .wrap,.pricebar .wrap{width:calc(100% - 32px);margin-top:0}
 .wrap,.narrow,.manager{margin-top:var(--gap)}
 .wrap,.narrow,.manager{width:calc(100% - 2*var(--gap))}
@@ -172,10 +172,10 @@ body[aria-busy=true] .primary{opacity:.6}
 .saved{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .summary .hint{margin-bottom:0}
 .mobile-cost{display:none}
-.action{position:fixed;z-index:6;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));padding:var(--gap);background:var(--wall);view-transition-name:action}
+.action{position:fixed;z-index:6;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));padding:var(--gap);background:var(--wall)}
 .action .primary{margin:0}
 .support{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px;border-radius:var(--r);background:var(--tile);color:var(--link);text-decoration:none;font-weight:600;font-size:.94rem}
-nav{position:fixed;z-index:7;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--tile);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);view-transition-name:tabbar}
+nav{position:fixed;z-index:7;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--tile);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex-direction:column;gap:3px;min-height:56px;font-size:.72rem;font-weight:600;color:var(--ink-3);border-radius:0}
 nav button.on{color:var(--link)}
 nav button.on svg{stroke-width:2.3}
@@ -252,24 +252,8 @@ section>.link,section>.remove{display:flex;width:fit-content;min-height:44px;mar
  #update{animation-name:fade-in}
  button:active:not(:disabled){transform:none}}
 
-/* переходы между экранами */
-::view-transition-group(*){animation-duration:.42s;animation-timing-function:var(--ease)}
-::view-transition-group(lead){background:var(--field);overflow:clip}
-::view-transition-old(lead),::view-transition-new(lead){height:auto;animation-duration:.26s}
-html[data-vt=forward]::view-transition-old(page){animation:.34s var(--ease) both vt-out-left}
-html[data-vt=forward]::view-transition-new(page){animation:.42s var(--ease) both vt-in-right}
-html[data-vt=back]::view-transition-old(page){animation:.34s var(--ease) both vt-out-right}
-html[data-vt=back]::view-transition-new(page){animation:.42s var(--ease) both vt-in-left}
-html[data-vt=fade]::view-transition-old(page){animation:.18s ease-out both fade-out}
-html[data-vt=fade]::view-transition-new(page){animation:.3s var(--ease) .04s both vt-rise}
-@keyframes vt-in-right{from{opacity:0;transform:translateX(var(--shift))}}
-@keyframes vt-in-left{from{opacity:0;transform:translateX(calc(-1*var(--shift)))}}
-@keyframes vt-out-left{to{opacity:0;transform:translateX(calc(-.4*var(--shift)))}}
-@keyframes vt-out-right{to{opacity:0;transform:translateX(calc(.4*var(--shift)))}}
+/* появление вложенных блоков */
 @keyframes vt-rise{from{opacity:0;transform:translateY(calc(.35*var(--shift)))}}
-main.enter-forward{animation:.42s var(--ease) both vt-in-right}
-main.enter-back{animation:.42s var(--ease) both vt-in-left}
-main.enter-fade{animation:.3s var(--ease) both vt-rise}
 
 /* менеджер */
 .manager{max-width:900px;margin-left:auto;margin-right:auto;display:grid;gap:var(--gap)}
@@ -357,7 +341,7 @@ body.manager-page{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  .bar{height:68px}
  .bar,.wrap,.lead .wrap{width:calc(100% - 64px)}
  .wrap.columns,.wrap{max-width:1100px}
- nav{position:static;display:flex;gap:4px;background:none;border:0;padding:0;view-transition-name:none}
+ nav{position:static;display:flex;gap:4px;background:none;border:0;padding:0}
  nav button{flex-direction:row;gap:8px;min-height:40px;padding:0 14px;font-size:.92rem;color:var(--on-field-2);border-radius:var(--r-in)}
  nav button.on{color:#fff;background:var(--glass)}
  .lead{padding:14px 0 36px}
@@ -621,18 +605,34 @@ function patchNode(x,y){
  patchKids(x,y);
  if(tag==='SELECT'&&!focused){const o=y.querySelector('option[selected]');if(o)x.value=o.getAttribute('value')}
 }
-// Переход между экранами: вперёд, назад или мягкая смена.
-function transit(dir,fn){
- const root=document.documentElement;
- if(document.startViewTransition&&!document.hidden){
-  root.dataset.vt=dir;
-  document.startViewTransition(fn).finished.finally(()=>{if(root.dataset.vt===dir)delete root.dataset.vt});
-  return;
+// Переход между экранами: старый экран коротко гаснет, новый въезжает сбоку (вперёд и назад)
+// или чуть снизу (смена раздела). Меняются только прозрачность и сдвиг: телефон считает их
+// отдельно от страницы, без перерисовки, поэтому кадры не пропадают. Снимки экрана
+// (View Transitions) не используем: на них кадр застревал на 50–70 мс в начале перехода.
+const screensOf=()=>[...document.querySelectorAll('#app .lead>.wrap,#app main')];
+let leaving=null;
+function slideIn(dir){
+ if(document.hidden)return;
+ const x={forward:24,back:-24}[dir]||0,still=reduceMotion();
+ for(const n of screensOf()){
+  n.getAnimations().forEach(a=>a.cancel());
+  n.animate([{opacity:0,transform:still?'none':x?`translateX(${x}px)`:'translateY(10px)'},{opacity:1,transform:'none'}],
+   {duration:still?200:x?360:300,easing:'cubic-bezier(.22,1,.36,1)'});
  }
- fn();
- const m=document.querySelector('#app main');
- if(m&&!reduceMotion()){m.classList.add('enter-'+dir);m.addEventListener('animationend',()=>m.classList.remove('enter-'+dir),{once:true})}
 }
+function transit(dir,fn){
+ leaving?.();
+ const old=screensOf();
+ if(!old.length||document.hidden||reduceMotion()){fn();slideIn(dir);return}
+ const x={forward:-8,back:8}[dir]||0;
+ const outs=old.map(n=>n.animate([{opacity:1,transform:'none'},{opacity:0,transform:x?`translateX(${x}px)`:'none'}],
+  {duration:90,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+ const finish=()=>{if(leaving!==finish)return;leaving=null;fn();outs.forEach(a=>a.cancel());slideIn(dir)};
+ leaving=finish;
+ outs[0].finished.then(finish,()=>{});
+}
+// Safari на iPhone показывает нажатие (:active) только при подписке на касания.
+document.body.addEventListener('touchstart',()=>{},{passive:true});
 const tweening=new WeakMap();
 function tweenPrice(node,to,from){
  if(!node)return;
@@ -1134,8 +1134,7 @@ async function action(key){
 el.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)action(b.dataset.action)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view!=='home'&&el.isConnected)go('home')});
 refresh().then(()=>{
- const m=el.querySelector('main');
- if(m&&!reduceMotion()){m.classList.add('enter-fade');m.addEventListener('animationend',()=>m.classList.remove('enter-fade'),{once:true})}
+ slideIn('fade');
 }).catch(e=>{state=null;display();if(e.status!==401)toast(e.message)});
 })()}else{(()=>{
 
@@ -1512,7 +1511,7 @@ launch();
 // Новая версия открывается сама, если человек после запуска или возвращения в приложение
 // ещё ничего не нажимал и ничего не заполняет. Иначе сверху появляется кнопка «Обновить»,
 // чтобы страница не перезагрузилась под рукой. BUILD совпадает с CACHE в sw.js.
-const BUILD='chistyakov-v8';
+const BUILD='chistyakov-v9';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
  const sw=navigator.serviceWorker;
  let idle=true;
