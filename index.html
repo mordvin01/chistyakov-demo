@@ -235,6 +235,10 @@ section>.link,section>.remove{display:flex;width:fit-content;min-height:44px;mar
 #toast{position:fixed;z-index:50;top:calc(10px + env(safe-area-inset-top));left:50%;width:max-content;max-width:calc(100vw - 24px);padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--tile);font-size:.94rem;font-weight:550;box-shadow:0 12px 32px -8px rgba(4,9,28,.45);
  transform:translate(-50%,calc(-100% - 24px - env(safe-area-inset-top)));opacity:0;pointer-events:none;transition:transform .5s var(--ease-sheet),opacity .3s var(--ease)}
 #toast.show{transform:translate(-50%,0);opacity:1}
+#update{position:fixed;z-index:51;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:6px 6px 6px 18px;border-radius:12px;background:var(--ink);color:var(--tile);font-size:.94rem;font-weight:550;box-shadow:0 12px 32px -8px rgba(4,9,28,.45);animation:update-in .5s var(--ease-sheet) both}
+#update button{min-height:40px;padding:0 14px;border-radius:9px;background:var(--tile);color:var(--ink);font-size:.9rem}
+#update~#toast{top:calc(68px + env(safe-area-inset-top))}
+@keyframes update-in{from{opacity:0;transform:translate(-50%,-24px)}}
 @keyframes fade-in{from{opacity:0}}
 @keyframes fade-out{to{opacity:0}}
 @keyframes sheet-up{from{transform:translateY(100%)}}
@@ -245,6 +249,7 @@ section>.link,section>.remove{display:flex;width:fit-content;min-height:44px;mar
  .shade.closing section{animation-name:fade-out}
  .done-mark,.splash .mark{animation-name:fade-in}
  #toast{transform:translate(-50%,0);transition:opacity .3s}
+ #update{animation-name:fade-in}
  button:active:not(:disabled){transform:none}}
 
 /* переходы между экранами */
@@ -837,6 +842,8 @@ function showRole(){
  if(adminMode){(()=>{
 
 const $=s=>document.querySelector(s),el=$('#app');
+// Заполняет ли админ что-то сейчас: тогда новую версию предложим кнопкой, а не откроем сами.
+window.appBusy=()=>view==='team'||view==='rates'||cancel!==null;
 let state=null,view='home',period='month',search='',status='open',day='',errTimer,locked=false,cancel=null;
 const openStaff=new Set(),freshIds=new Set();
 let liveTimer=null,nextEvent=0;
@@ -1138,6 +1145,8 @@ const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&a
 const fresh=()=>({kind:'flat',service:'regular',area:50,add:{},interval:0,promo:''});
 const nonce=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 let cfg=defaultConfig,user=null,initial={},order=fresh(),code='',phone='',agree=false,promoPc=0,selection={},details={payment:'cash',saveAddress:true},page='calc',dialog='',after='profile',days=[],orders=[],latest=null,version=0,job='',off=false,filter='active',moving=null,pending=false,toastTimer,ref=nonce();
+// Занят ли человек заказом: тогда новую версию предложим кнопкой, а не откроем сами.
+window.appBusy=()=>['slots','auth','checkout','move'].includes(page)||!!dialog||page==='calc'&&JSON.stringify(order)!==JSON.stringify(fresh());
 const native=!!window.MOBILE;
 function toast(message){
   const area=$('#toast');area.textContent=message;area.className='show';
@@ -1498,7 +1507,25 @@ launch();
 })()}
  }
  window.addEventListener('hashchange',showRole);showRole();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});</script><!-- ISC License
+// Обновления. При запуске страница берётся из сети (см. sw.js). Если приложение вернули
+// из фона, а за это время вышла новая версия, она откроется сама, когда человек ничего
+// не заполняет, а иначе сверху появится кнопка «Обновить». BUILD совпадает с CACHE в sw.js.
+const BUILD='chistyakov-v7';
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ const sw=navigator.serviceWorker;
+ const offer=()=>{
+  if(document.visibilityState==='hidden'||!window.appBusy?.()){location.reload();return}
+  if(document.getElementById('update'))return;
+  const bar=Object.assign(document.createElement('div'),{id:'update',role:'status'});
+  bar.innerHTML='<span>Вышла новая версия</span><button type="button">Обновить</button>';
+  bar.querySelector('button').onclick=()=>location.reload();
+  document.getElementById('toast').before(bar);
+ };
+ sw.addEventListener('message',e=>{if(!e.data?.build)return;e.ports[0]?.postMessage(BUILD);if(e.data.build!==BUILD)offer()});
+ sw.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+ }).catch(()=>{});
+}</script><!-- ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors
 

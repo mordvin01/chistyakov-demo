@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -45,6 +46,15 @@ class Config(unittest.TestCase):
             change(cfg)
             with self.assertRaises(ApiError):
                 validate_config(cfg, 2)
+
+
+class Release(unittest.TestCase):
+    def test_build_matches_service_worker(self):
+        root = Path(__file__).resolve().parents[2]
+        page = re.search(r"const BUILD='([^']+)'", (root / 'index.html').read_text(encoding='utf-8'))
+        worker = re.search(r"const CACHE = '([^']+)'", (root / 'sw.js').read_text(encoding='utf-8'))
+        self.assertTrue(page and worker)
+        self.assertEqual(page.group(1), worker.group(1), 'BUILD в index.html и CACHE в sw.js меняются вместе')
 
 
 if __name__ == '__main__':
