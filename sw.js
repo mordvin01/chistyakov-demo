@@ -1,8 +1,8 @@
 // Офлайн-режим: приложение открывается из кэша, а свежая версия
 // скачивается в фоне и появляется при следующем запуске.
-const CACHE = 'chistyakov-v1';
+const CACHE = 'chistyakov-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
-  'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/mark.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
