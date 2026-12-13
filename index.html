@@ -331,6 +331,9 @@ input[role=switch]:checked::before{transform:translateX(20px)}
 @keyframes fresh{0%{opacity:0;transform:translateY(-10px);box-shadow:0 0 0 3px var(--accent)}35%{opacity:1;transform:none;box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
 .export{width:100%;margin-top:12px;min-height:50px}
 @media (prefers-reduced-motion:reduce){.live-pill::before,.checklist li,.visit.fresh{animation:none}}
+/* Узкий экран: при включённом мониторинге остаётся знак без надписи, чтобы «Выйти» не уезжало за край. */
+@media (max-width:480px){.bar:has(.live-pill) .brand b{display:none}}
+@media (max-width:360px){.live-pill{padding:5px 8px;gap:6px;font-size:.72rem}}
 body.manager-page{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .lead .link{color:#fff}
 
@@ -697,7 +700,7 @@ function demoSeed(){
 }
 if(!data){data=demoSeed();storePreview()}
 let issued;
-// «Живой день»: уборки сами меняют статус по московскому времени.
+// «Онлайн-мониторинг»: уборки сами меняют статус по московскому времени.
 function advanceClock(){
  const now=moscow(),today=isoDay(now),nowMin=Math.floor(now%86400000/60000);let changed=false;
  for(const v of data.list){
@@ -953,7 +956,7 @@ const views={
   return `<div class="lead"><div class="wrap"><div class="admin-id"><span class="avatar">${icon('ShieldCheck',28)}</span><div class="grow"><h1>Профиль админа</h1><p class="sub">+7 999 999-99-99 · ${esc(state.cfg.city)}</p></div></div>
   <div class="lead-stats"><span><b data-bump>${vs.filter(v=>v.day===today).length}</b>сегодня</span><span><b data-bump>${vs.filter(v=>v.state==='progress').length}</b>в работе</span><span><b data-bump>${vs.filter(v=>v.state==='booked').length}</b>впереди</span></div></div></div>
   <main class="manager"><section><h2>Меню админа</h2><div class="services admin-menu">${tiles.map(([a,d,n])=>btn('go:'+a,icon(sections[a][1],22)+'<b>'+sections[a][0]+'</b><small>'+d+'</small><strong>'+n+'</strong>','svc')).join('')}</div></section>
-  <section><label class="switch-row"><span class="grow"><b>Живой день</b><small>Для показа: каждые 30–40 секунд новый вымышленный заказ, оценка или оплата. Уборки сами меняют статус по часам.</small></span><input type="checkbox" role="switch" id="live" aria-label="Живой день" ${state.live?'checked':''}></label></section>
+  <section><label class="switch-row"><span class="grow"><b>Онлайн-мониторинг</b></span><input type="checkbox" role="switch" id="live" aria-label="Онлайн-мониторинг" ${state.live?'checked':''}></label></section>
   <section><h2>Сегодня по графику</h2><p class="hint">${plural(staff.filter(p=>p.days.includes(wd)&&!p.off.includes(today)).length,'клинер','клинера','клинеров')} из ${staff.length}</p></section></main>`;
  },
  visits:()=>backLead('Все заказы','<p class="sub">'+plural(live().length,'визит','визита','визитов')+' без отменённых</p>')+'<main class="manager">'+visitsPanel()+'</main>',
@@ -963,7 +966,7 @@ const views={
 };
 function display(){
  document.body.className='manager-page';
- const head='<header><div class="bar"><div class="brand">'+markSVG+'<b>ЧИСТЯКОВ</b></div>'+(state?.live?'<span class="live-pill">Живой день</span>':'')+(state?btn('logout',icon('LogOut',18)+'Выйти','link'):'')+'</div></header>';
+ const head='<header><div class="bar"><div class="brand">'+markSVG+'<b>ЧИСТЯКОВ</b></div>'+(state?.live?'<span class="live-pill">Онлайн-мониторинг</span>':'')+(state?btn('logout',icon('LogOut',18)+'Выйти','link'):'')+'</div></header>';
  if(!state){morph(el,head+'<div class="lead"><div class="wrap"><h1>Профиль админа</h1><p class="sub">Войдите по номеру админа на экране входа.</p></div></div><main class="narrow"><section>'+btn('client','Открыть приложение','primary')+'</section></main>');return}
  const shown=snapPrices(el),was=[...el.querySelectorAll('[data-bump]')].map(n=>n.textContent);
  morph(el,head+views[view]());
@@ -976,7 +979,7 @@ function go(next){
  transit(next==='home'?'back':'forward',()=>{view=next;display();window.scrollTo(0,0)});
 }
 async function refresh(){state=await api('data');cancel=null;display();liveLoop()}
-// «Живой день»: события приходят, пока открыт профиль админа.
+// «Онлайн-мониторинг»: события приходят, пока открыт профиль админа.
 function liveLoop(){
  if(!state?.live){clearInterval(liveTimer);liveTimer=null;return}
  if(liveTimer)return;
@@ -1091,7 +1094,7 @@ el.addEventListener('input',e=>{
 });
 el.addEventListener('change',e=>{
  if(e.target.id!=='live')return;
- api('live',{on:e.target.checked}).then(r=>{state.live=r.live;nextEvent=Date.now()+(r.live?6000:0);liveLoop();display();toast(r.live?'Живой день включён':'Живой день выключен')}).catch(err=>toast(err.message));
+ api('live',{on:e.target.checked}).then(r=>{state.live=r.live;nextEvent=Date.now()+(r.live?6000:0);liveLoop();display();toast(r.live?'Онлайн-мониторинг включён':'Онлайн-мониторинг выключен')}).catch(err=>toast(err.message));
 });
 el.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.staff')){const id=+d.dataset.id;if(d.open)openStaff.add(id);else openStaff.delete(id)}},true);
 async function action(key){
