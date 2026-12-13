@@ -36,7 +36,7 @@
  --shadow:0 10px 30px -6px rgba(0,0,0,.7)}}
 @media (prefers-reduced-motion:reduce){:root{--shift:0px}}
 body{margin:0;min-height:100vh;min-height:100dvh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-body.page-calc,body.page-slots,body.page-checkout{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+body.page-calc,body.page-slots,body.page-checkout,body.page-move{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 button,input,textarea,select{font:inherit;color:inherit}
 button,a,input,select,textarea,label{-webkit-tap-highlight-color:transparent}
 button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0;min-height:44px;font-weight:600;touch-action:manipulation;
@@ -308,6 +308,29 @@ main.enter-fade{animation:.3s var(--ease) both vt-rise}
 .staff[open] .staff-body{animation:vt-rise .32s var(--ease) both}
 .days{display:flex;flex-wrap:wrap;gap:0 16px}
 .staff-list>.link{margin-top:8px}
+.checklist{list-style:none;margin:14px 0;padding:3px;display:grid;gap:3px;background:var(--wall);border-radius:11px}
+.checklist li{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;background:var(--tile-2);border-radius:var(--r-in);font-size:.95rem;animation:vt-rise .4s var(--ease) both}
+.checklist li svg{flex-shrink:0;margin-top:1px;color:var(--link);stroke-width:2.6}
+.checklist li.no{color:var(--ink-2)}
+.checklist li.no svg{color:var(--bad)}
+.checklist li:nth-child(2){animation-delay:.04s}.checklist li:nth-child(3){animation-delay:.08s}.checklist li:nth-child(4){animation-delay:.12s}
+.checklist li:nth-child(5){animation-delay:.16s}.checklist li:nth-child(6){animation-delay:.2s}
+.switch-row{display:flex;align-items:center;gap:14px;cursor:pointer}
+.switch-row b{display:block;font-size:1.05rem}
+.switch-row small{display:block;margin-top:3px;color:var(--ink-2);font-size:.84rem;line-height:1.4}
+input[role=switch],input[role=switch]:focus{-webkit-appearance:none;appearance:none;position:relative;flex-shrink:0;width:51px;height:31px;margin:0;padding:0;border:0;border-radius:999px;background:var(--wall);cursor:pointer;transition:background-color .25s var(--ease)}
+input[role=switch]::before{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(13,27,76,.28);transition:transform .32s var(--ease)}
+input[role=switch]:checked{background:var(--accent)}
+input[role=switch]:checked::before{transform:translateX(20px)}
+.live-pill{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.76rem;font-weight:600;white-space:nowrap;animation:fade-in .3s var(--ease)}
+.live-pill::before{content:'';width:7px;height:7px;border-radius:50%;background:#5BE49B;animation:live 1.6s ease-in-out infinite}
+@keyframes live{50%{opacity:.35;transform:scale(.75)}}
+.bump{animation:bump .55s var(--ease)}
+@keyframes bump{35%{transform:scale(1.22);color:#5BE49B}}
+.visit.fresh{animation:fresh .9s var(--ease) both}
+@keyframes fresh{0%{opacity:0;transform:translateY(-10px);box-shadow:0 0 0 3px var(--accent)}35%{opacity:1;transform:none;box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+.export{width:100%;margin-top:12px;min-height:50px}
+@media (prefers-reduced-motion:reduce){.live-pill::before,.checklist li,.visit.fresh{animation:none}}
 body.manager-page{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .lead .link{color:#fff}
 
@@ -322,7 +345,7 @@ body.manager-page{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 
 /* компьютер и планшет */
 @media (min-width:900px){
- body,body.page-calc,body.page-slots,body.page-checkout{padding-bottom:48px}
+ body,body.page-calc,body.page-slots,body.page-checkout,body.page-move{padding-bottom:48px}
  .bar{height:68px}
  .bar,.wrap,.lead .wrap{width:calc(100% - 64px)}
  .wrap.columns,.wrap{max-width:1100px}
@@ -353,11 +376,11 @@ header .link{color:#fff}
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><script>// Общий для приложения, панели и сервера расчёт стоимости и доступности.
 const kinds = {flat:'Квартира', house:'Дом', office:'Коммерция'};
 const services = {
-  regular:{name:'Поддерживающая',desc:'Пыль, полы, кухня и санузел',detail:'Протираем открытые поверхности, моем раковины, сантехнику и полы, пылесосим, выносим мусор.',speed:24,icon:'SprayCan'},
-  deep:{name:'Генеральная',desc:'Глубокая уборка всех комнат',detail:'Всё из поддерживающей уборки, а также двери, плинтусы, светильники, плитка и труднодоступные места.',speed:12,icon:'Sparkles'},
-  repair:{name:'После ремонта',desc:'Строительная пыль и следы отделки',detail:'Обеспыливаем поверхности, моем стены, где позволяет покрытие, полы и двери. Без вывоза строительного мусора.',speed:8,icon:'PaintRoller'},
-  windows:{name:'Мытьё окон',desc:'Стёкла, рамы и подоконники',detail:'Моем доступные с пола окна с двух сторон. Укажите общую площадь остекления с одной стороны. Высотные работы исключены.',speed:5,icon:'PanelsTopLeft'},
-  textile:{name:'Химчистка мебели',desc:'Диваны, кресла и матрасы',detail:'Пылесосим, очищаем обивку и удаляем остатки средства. Площадь укажите по обивке, включая спинку и подлокотники.',speed:4,icon:'Sofa'}
+  regular:{name:'Поддерживающая',desc:'Пыль, полы, кухня и санузел',incl:['Протираем открытые поверхности','Моем раковины и сантехнику','Моем полы и пылесосим','Выносим мусор'],speed:24,icon:'SprayCan'},
+  deep:{name:'Генеральная',desc:'Глубокая уборка всех комнат',incl:['Всё из поддерживающей уборки','Двери и плинтусы','Светильники','Плитка','Труднодоступные места'],speed:12,icon:'Sparkles'},
+  repair:{name:'После ремонта',desc:'Строительная пыль и следы отделки',incl:['Обеспыливаем поверхности','Моем стены, где позволяет покрытие','Моем полы и двери'],excl:['Вывоз строительного мусора'],speed:8,icon:'PaintRoller'},
+  windows:{name:'Мытьё окон',desc:'Стёкла, рамы и подоконники',incl:['Окна, доступные с пола, — с двух сторон','Стёкла, рамы и подоконники'],excl:['Высотные работы'],tip:'Укажите общую площадь остекления с одной стороны.',speed:5,icon:'PanelsTopLeft'},
+  textile:{name:'Химчистка мебели',desc:'Диваны, кресла и матрасы',incl:['Пылесосим обивку','Очищаем обивку','Удаляем остатки средства'],tip:'Площадь укажите по обивке, включая спинку и подлокотники.',speed:4,icon:'Sofa'}
 };
 const extras = {
   oven:['Духовка внутри','Microwave',30], fridge:['Холодильник внутри','Refrigerator',30],
@@ -391,6 +414,7 @@ const nextDay = (day,d)=>isoDay(Date.parse(day+'T00:00:00Z')+d*86400000);
 const dayLabel = (day,format={day:'numeric',month:'long'})=>new Date(day+'T12:00:00Z').toLocaleDateString('ru-RU',{timeZone:'UTC',...format});
 const duration = n=>[Math.floor(n/60)?Math.floor(n/60)+' ч':'',n%60?n%60+' мин':''].filter(Boolean).join(' ');
 const allowedExtras = service=>Object.keys(extras).filter(k=>!(service==='windows'&&k==='glass'||service==='textile'&&k==='sofa'));
+const movable = v=>v.state==='booked'&&Date.parse(v.day+'T00:00:00Z')+v.start*60000-moscow()>=86400000;
 const visitDays = (date,interval)=>Array.from({length:interval?4:1},(_,i)=>nextDay(date,i*interval));
 function check(ok,msg){ if(!ok) throw Object.assign(new Error(msg),{status:400}); }
 function quote(input,cfg,promo=0) {
@@ -673,7 +697,22 @@ function demoSeed(){
 }
 if(!data){data=demoSeed();storePreview()}
 let issued;
+// «Живой день»: уборки сами меняют статус по московскому времени.
+function advanceClock(){
+ const now=moscow(),today=isoDay(now),nowMin=Math.floor(now%86400000/60000);let changed=false;
+ for(const v of data.list){
+  if(v.state!=='booked'&&v.state!=='progress')continue;
+  const ended=v.day<today||v.day===today&&v.end<=nowMin,started=v.day<today||v.day===today&&v.start<=nowMin;
+  const next=ended?'done':started?'progress':'booked';
+  if(next!==v.state){v.state=next;if(next==='done')v.paid=!!v.paid;changed=true}
+ }
+ return changed;
+}
+const livePeople=[['Наталья Егорова','ул. Гагарина, 11, кв. 5','flat'],['Павел Сорокин','ул. Карла Маркса, 4, кв. 31','flat'],['Ксения Лебедева','ул. Плеханова, 18, кв. 70','flat'],
+ ['Кафе «Ромашка»','ул. Ленина, 2','office'],['Артём Николаев','ул. Терновского, 162, кв. 9','flat'],['Салон «Лён»','ул. Московская, 70, офис 3','office'],
+ ['Виктория Морозова','ул. Садовая, 14 (частный дом)','house'],['Андрей Фёдоров','ул. Строителей, 27, кв. 112','flat'],['Юлия Попова','ул. Ставского, 9, кв. 41','flat'],['ИП Захаров, склад','ул. Аустрина, 160','office']];
 window.previewApi=async (route,b)=>{
+ if(data.live&&advanceClock())storePreview();
  const cfg=data.cfg,phone=data.phone,user=data.people[phone];
  const busy=data.list.filter(v=>v.state!=='cancelled');
  const manager=route.startsWith('manager/');
@@ -721,7 +760,17 @@ window.previewApi=async (route,b)=>{
   }
   case 'visits':case 'manager/data':{
     const rows=clone(data.list.filter(v=>manager||v.phone===phone)).sort((a,b)=>b.day.localeCompare(a.day)||b.start-a.start);
-    return manager?{cfg:clone(cfg),visits:rows,demo:true}:rows;
+    return manager?{cfg:clone(cfg),visits:rows,demo:true,live:!!data.live}:rows;
+  }
+  case 'moveslots':case 'move':{
+    const v=data.list.find(x=>x.id===b.id);
+    check(v&&v.phone===phone,'Визит не найден');
+    check(movable(v),'Перенести можно не позже чем за 24 часа до начала');
+    const others=busy.filter(x=>x.id!==v.id);
+    if(route==='moveslots')return {days:findSlots(cfg,others,v.q,0).map(d=>({date:d.date,times:d.times.filter(t=>d.date!==v.day||t!==v.start)})).filter(d=>d.times.length)};
+    const plans=available(cfg,others,b.day,b.start,v.q,0);
+    check(plans,'Это время уже заняли. Выберите другое');
+    Object.assign(v,plans[0]);result={day:v.day,start:v.start};break;
   }
   case 'visit':case 'manager/visit':{
     const v=data.list.find(v=>v.id===b.id);
@@ -737,6 +786,26 @@ window.previewApi=async (route,b)=>{
     check([b.weekly,b.fortnight,...b.promos.map(x=>x.discount)].every(n=>n>=0&&n<=80),'Проверьте скидки');
     for(const p of b.promos)p.code=p.code.toUpperCase();
     data.cfg=clone({...b,version:cfg.version+1});result=clone(data.cfg);break;
+  }
+  case 'manager/live':data.live=!!b.on;result={live:data.live};break;
+  case 'manager/simulate':{
+    const pick=a=>a[Math.floor(Math.random()*a.length)],between=(a,z)=>a+Math.floor(Math.random()*(z-a+1));
+    const done=data.list.filter(v=>v.state==='done'),unrated=done.filter(v=>!v.rating),unpaid=done.filter(v=>!v.paid),roll=Math.random();
+    if(roll<.18&&unrated.length){const v=pick(unrated);v.rating=Math.random()<.75?5:4;result={kind:'rate',id:v.id,text:'Новая оценка '+v.rating+' из 5 · '+v.name};break}
+    if(roll<.32&&unpaid.length){const v=pick(unpaid);v.paid=true;result={kind:'paid',id:v.id,text:'Оплата получена · '+price(v.q.cost)+' · '+v.name};break}
+    const i=Math.floor(Math.random()*livePeople.length),[name,address,kind]=livePeople[i],phone='+790000000'+(20+i);
+    const service=kind==='office'?pick(['regular','regular','deep']):pick(['regular','regular','regular','deep','deep','repair','windows','textile']);
+    const area=service==='windows'?between(6,24):service==='textile'?between(3,10):kind==='office'?between(60,260):kind==='house'?between(90,220):between(30,90);
+    const add=['regular','deep'].includes(service)&&Math.random()<.4?{[pick(['oven','fridge','glass'])]:between(1,2)}:{};
+    const o={kind,service,area,interval:0,add,promo:'',name,address,note:'',payment:pick(['cash','sbp']),saveAddress:true};
+    const q=quote(o,cfg),days=findSlots(cfg,busy,q,0).slice(0,5);
+    check(days.length,'Нет свободного времени для нового заказа');
+    const d=pick(days),start=pick(d.times),plans=available(cfg,busy,d.date,start,q,0),bid=++data.seq;
+    let id=Math.max(0,...data.list.map(v=>v.id));
+    for(const p of plans)data.list.push({...o,...p,q,cost:q.cost,version:cfg.version,ref:'live'+bid,id:++id,bid,city:cfg.city,phone,state:'booked'});
+    const person=data.people[phone]??={phone,addresses:[],name};
+    if(!person.addresses.includes(address))person.addresses.push(address);
+    result={kind:'new',id,text:'Новый заказ · '+name+' · '+dayLabel(d.date,{day:'numeric',month:'short'})+', '+clock(start)};break;
   }
   case 'manager/logout':data.admin=false;location.hash='';break;
  }
@@ -762,7 +831,8 @@ function showRole(){
 
 const $=s=>document.querySelector(s),el=$('#app');
 let state=null,view='home',period='month',search='',status='open',day='',errTimer,locked=false,cancel=null;
-const openStaff=new Set();
+const openStaff=new Set(),freshIds=new Set();
+let liveTimer=null,nextEvent=0;
 const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]);
 const btn=(a,t,c='secondary',attrs='')=>`<button type="button" class="${c}" data-action="${a}" ${attrs}>${t}</button>`;
 function toast(t){const e=$('#toast');e.textContent=t;e.className='show';clearTimeout(errTimer);errTimer=setTimeout(()=>e.className='',4800)}
@@ -842,7 +912,7 @@ function cards(){
  const rows=state.visits.filter(v=>(!day||v.day===day)&&(status==='all'||(status==='open'?['progress','booked'].includes(v.state):status===v.state))&&
  [v.phone,v.address,v.name,v.bid,v.id,...v.team.map(id=>state.cfg.staff.find(p=>p.id===id)?.name)].join(' ').toLowerCase().includes(search.toLowerCase()));
  if(status==='open')rows.reverse();
- return rows.map(v=>`<section class="visit"><div class="meta"><span class="state s-${v.state}">${statuses[v.state]}</span><small>Заказ №${v.bid} · Визит №${v.id}${v.interval?' · Подписка':''}</small></div>
+ return rows.map(v=>`<section class="visit${freshIds.has(v.id)?' fresh':''}"><div class="meta"><span class="state s-${v.state}">${statuses[v.state]}</span><small>Заказ №${v.bid} · Визит №${v.id}${v.interval?' · Подписка':''}</small></div>
  <h2>${dayLabel(v.day,{day:'numeric',month:'long',year:'numeric'})} · ${clock(v.start)} – ${clock(v.end)}</h2>
  <div class="row"><b>${services[v.service].name}</b><b>${price(v.q.cost)}</b></div>
  <p>${kinds[v.kind]} · ${v.area} м² · ${esc(v.city)}, ${esc(v.address)}</p>
@@ -865,7 +935,8 @@ function revenue(){
  return `<section><h2>${m.r.label}</h2><div class="stats">
  <div class="stat"><small>Выполнено</small><b id="m-done" data-tween data-v="${m.done}">${price(m.done)}</b><small>${visits(m.doneN)}</small></div>
  <div class="stat"><small>Оплачено</small><b id="m-paid" data-tween data-v="${m.paid}">${price(m.paid)}</b><small>${m.done>m.paid?'не оплачено '+price(m.done-m.paid):'всё оплачено'}</small></div>
- <div class="stat wide"><small>Ожидается по бронированиям</small><b id="m-wait" data-tween data-v="${m.wait}">${price(m.wait)}</b><small>${visits(m.waitN)}</small></div></div></section>
+ <div class="stat wide"><small>Ожидается по бронированиям</small><b id="m-wait" data-tween data-v="${m.wait}">${price(m.wait)}</b><small>${visits(m.waitN)}</small></div></div>
+ ${btn('export',icon('Download',18)+'Выгрузить в Excel','secondary export')}<p class="hint">Три листа за выбранный период: визиты, итоги и клиенты.</p></section>
  <section><h2>Клиенты · ${list.length}</h2><p class="hint">Сумма — по выполненным визитам за всё время.</p>
  ${list.map(c=>`<div class="client"><div class="grow"><b>${esc(c.name)}</b><small>${plural(c.orders.size,'заказ','заказа','заказов')}${c.next?' · ближайший '+dayLabel(c.next,{day:'numeric',month:'short'}):c.last?' · последний '+dayLabel(c.last,{day:'numeric',month:'short'}):''}</small><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></div><b>${price(c.sum)}</b></div>`).join('')}</section>`;
 }
@@ -880,8 +951,9 @@ const views={
    ['rates','Цены, скидки, допуслуги',plural(state.cfg.promos.filter(p=>p.active).length,'промокод','промокода','промокодов')],
    ['clients','Кто заказывает и на сколько',plural(clients().length,'клиент','клиента','клиентов')]];
   return `<div class="lead"><div class="wrap"><div class="admin-id"><span class="avatar">${icon('ShieldCheck',28)}</span><div class="grow"><h1>Профиль админа</h1><p class="sub">+7 999 999-99-99 · ${esc(state.cfg.city)}</p></div></div>
-  <div class="lead-stats"><span><b>${vs.filter(v=>v.day===today).length}</b>сегодня</span><span><b>${vs.filter(v=>v.state==='progress').length}</b>в работе</span><span><b>${vs.filter(v=>v.state==='booked').length}</b>впереди</span></div></div></div>
+  <div class="lead-stats"><span><b data-bump>${vs.filter(v=>v.day===today).length}</b>сегодня</span><span><b data-bump>${vs.filter(v=>v.state==='progress').length}</b>в работе</span><span><b data-bump>${vs.filter(v=>v.state==='booked').length}</b>впереди</span></div></div></div>
   <main class="manager"><section><h2>Меню админа</h2><div class="services admin-menu">${tiles.map(([a,d,n])=>btn('go:'+a,icon(sections[a][1],22)+'<b>'+sections[a][0]+'</b><small>'+d+'</small><strong>'+n+'</strong>','svc')).join('')}</div></section>
+  <section><label class="switch-row"><span class="grow"><b>Живой день</b><small>Для показа: каждые 30–40 секунд новый вымышленный заказ, оценка или оплата. Уборки сами меняют статус по часам.</small></span><input type="checkbox" role="switch" id="live" aria-label="Живой день" ${state.live?'checked':''}></label></section>
   <section><h2>Сегодня по графику</h2><p class="hint">${plural(staff.filter(p=>p.days.includes(wd)&&!p.off.includes(today)).length,'клинер','клинера','клинеров')} из ${staff.length}</p></section></main>`;
  },
  visits:()=>backLead('Все заказы','<p class="sub">'+plural(live().length,'визит','визита','визитов')+' без отменённых</p>')+'<main class="manager">'+visitsPanel()+'</main>',
@@ -891,20 +963,118 @@ const views={
 };
 function display(){
  document.body.className='manager-page';
- const head='<header><div class="bar"><div class="brand">'+markSVG+'<b>ЧИСТЯКОВ</b></div>'+(state?btn('logout',icon('LogOut',18)+'Выйти','link'):'')+'</div></header>';
+ const head='<header><div class="bar"><div class="brand">'+markSVG+'<b>ЧИСТЯКОВ</b></div>'+(state?.live?'<span class="live-pill">Живой день</span>':'')+(state?btn('logout',icon('LogOut',18)+'Выйти','link'):'')+'</div></header>';
  if(!state){morph(el,head+'<div class="lead"><div class="wrap"><h1>Профиль админа</h1><p class="sub">Войдите по номеру админа на экране входа.</p></div></div><main class="narrow"><section>'+btn('client','Открыть приложение','primary')+'</section></main>');return}
- const shown=snapPrices(el);
+ const shown=snapPrices(el),was=[...el.querySelectorAll('[data-bump]')].map(n=>n.textContent);
  morph(el,head+views[view]());
  tweenPrices(el,shown);
+ if(view==='home')el.querySelectorAll('[data-bump]').forEach((n,i)=>{if(was[i]!==undefined&&was[i]!==n.textContent&&!reduceMotion()){n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')}});
 }
 function go(next){
  if(next===view)return;
  cancel=null;
  transit(next==='home'?'back':'forward',()=>{view=next;display();window.scrollTo(0,0)});
 }
-async function refresh(){state=await api('data');cancel=null;display()}
+async function refresh(){state=await api('data');cancel=null;display();liveLoop()}
+// «Живой день»: события приходят, пока открыт профиль админа.
+function liveLoop(){
+ if(!state?.live){clearInterval(liveTimer);liveTimer=null;return}
+ if(liveTimer)return;
+ if(!nextEvent)nextEvent=Date.now()+6000;
+ liveTimer=setInterval(async()=>{
+  if(!el.isConnected){clearInterval(liveTimer);liveTimer=null;return}
+  if(document.hidden||locked||!state?.live)return;
+  try{
+   let note='';
+   if(Date.now()>=nextEvent){nextEvent=Date.now()+30000+Math.random()*10000;const r=await api('simulate');note=r.text;if(r.kind==='new'){freshIds.add(r.id);setTimeout(()=>freshIds.delete(r.id),6000)}}
+   const before=JSON.stringify(state.visits.map(v=>[v.id,v.state,v.paid,v.rating])),fresh=await api('data');
+   if(!note&&before===JSON.stringify(fresh.visits.map(v=>[v.id,v.state,v.paid,v.rating])))return;
+   state.visits=fresh.visits;
+   if(['home','visits','clients'].includes(view))display();
+   if(note)toast(note);
+  }catch(e){toast(e.message)}
+ },1000);
+}
+// Выгрузка в Excel: настоящий файл .xlsx, собранный прямо в браузере.
+const xmlEsc=v=>String(v).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c]).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+const colName=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+const H=v=>({v,s:1}),B=v=>({v,s:5}),M=(v,bold)=>({v,n:1,s:bold?3:2}),D=v=>({v:Math.round((Date.parse(v+'T00:00:00Z')-Date.UTC(1899,11,30))/86400000),n:1,s:4}),N=v=>({v,n:1,s:0});
+function sheetXml(rows,widths){
+ const body=rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((c,ci)=>{
+  if(c===null||c===undefined||c==='')return '';
+  if(typeof c!=='object')c={v:c};
+  const ref=colName(ci)+(ri+1),st=c.s?` s="${c.s}"`:'';
+  return c.n?`<c r="${ref}"${st}><v>${c.v}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xmlEsc(c.v)}</t></is></c>`;
+ }).join('')+'</row>').join('');
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+
+  widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols><sheetData>'+body+'</sheetData></worksheet>';
+}
+const crcTable=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcTable[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipStore(files,type){
+ const enc=new TextEncoder(),parts=[],central=[],t=new Date();let offset=0;
+ const time=(t.getHours()<<11)|(t.getMinutes()<<5)|(t.getSeconds()>>1),date=((t.getFullYear()-1980)<<9)|((t.getMonth()+1)<<5)|t.getDate();
+ for(const f of files){
+  const name=enc.encode(f.name),body=enc.encode(f.data),crc=crc32(body),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+  [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,time,2],[12,date,2],[14,crc,4],[18,body.length,4],[22,body.length,4],[26,name.length,2],[28,0,2]].forEach(([o,v,n])=>n===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,time,2],[14,date,2],[16,crc,4],[20,body.length,4],[24,body.length,4],[28,name.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,offset,4]].forEach(([o,v,n])=>n===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+  parts.push(h,name,body);central.push(c,name);offset+=30+name.length+body.length;
+ }
+ const size=central.reduce((s,p)=>s+p.byteLength,0),e=new DataView(new ArrayBuffer(22));
+ [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,size,4],[16,offset,4],[20,0,2]].forEach(([o,v,n])=>n===4?e.setUint32(o,v,true):e.setUint16(o,v,true));
+ return new Blob([...parts,...central,e],{type});
+}
+function workbook(sheets){
+ const x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships/';
+ const styles=x+'<styleSheet xmlns="'+ns+'spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0 &quot;₽&quot;"/><numFmt numFmtId="165" formatCode="dd.mm.yyyy"/></numFmts>'+
+  '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'+
+  '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3E8FF"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+  '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+  '<cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+  '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>'+
+  '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>'+
+  '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ return zipStore([
+  {name:'[Content_Types].xml',data:x+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+
+   '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+   sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'},
+  {name:'_rels/.rels',data:x+'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+  {name:'xl/workbook.xml',data:x+'<workbook xmlns="'+ns+'spreadsheetml/2006/main" xmlns:r="'+ns+'officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xmlEsc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'},
+  {name:'xl/_rels/workbook.xml.rels',data:x+'<Relationships xmlns="'+ns+'package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="'+rel+'styles" Target="styles.xml"/></Relationships>'},
+  {name:'xl/styles.xml',data:styles},
+  ...sheets.map((s,i)=>({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:sheetXml(s.rows,s.widths)}))
+ ],'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+function revenueFile(){
+ const r=range(),all=state.visits.filter(v=>v.day>=r.from&&v.day<=r.to).sort((a,b)=>a.day.localeCompare(b.day)||a.start-b.start);
+ const vs=all.filter(v=>v.state!=='cancelled'),sum=a=>a.reduce((s,v)=>s+v.q.cost,0),staff=id=>state.cfg.staff.find(p=>p.id===id)?.name||'';
+ const done=vs.filter(v=>v.state==='done'),paid=done.filter(v=>v.paid),wait=vs.filter(v=>v.state!=='done'),cancelled=all.filter(v=>v.state==='cancelled');
+ const visits=[['Дата','Начало','Конец','Заказ №','Визит №','Статус','Клиент','Телефон','Адрес','Объект','Услуга','Площадь, м²','Допуслуги','Клинеры','Оплата','Оплачено','Сумма, ₽'].map(H),
+  ...all.map(v=>[D(v.day),clock(v.start),clock(v.end),N(v.bid),N(v.id),statuses[v.state],v.name,v.phone,v.city+', '+v.address,kinds[v.kind],services[v.service].name,N(v.area),
+   v.q.items.map(x=>extras[x.key][0]+' × '+x.q).join(', '),v.team.map(staff).join(', '),paymentNames[v.payment],v.state==='done'?(v.paid?'да':'нет'):'',M(v.q.cost)]),
+  [],[B('Итого без отменённых'),'','','','','','','','','','','','','','','',M(sum(vs),true)]];
+ const totals=[[H('Показатель'),H('Визитов'),H('Сумма, ₽')],
+  ['Выполнено',N(done.length),M(sum(done))],['   из них оплачено',N(paid.length),M(sum(paid))],['   не оплачено',N(done.length-paid.length),M(sum(done)-sum(paid))],
+  ['Ожидается по бронированиям',N(wait.length),M(sum(wait))],['Отменено',N(cancelled.length),M(sum(cancelled))],
+  [B('Всего без отменённых'),{v:vs.length,n:1,s:5},M(sum(vs),true)],[],['Период',r.label],['С',D(r.from)],['По',D(r.to)],['Выгружено',new Date().toLocaleString('ru-RU')]];
+ const map=new Map();
+ for(const v of vs){const c=map.get(v.phone)||{name:v.name,phone:v.phone,n:0,done:0,paid:0,wait:0};c.n++;if(v.state==='done'){c.done+=v.q.cost;if(v.paid)c.paid+=v.q.cost}else c.wait+=v.q.cost;map.set(v.phone,c)}
+ const people=[...map.values()].sort((a,b)=>b.done-a.done||b.wait-a.wait);
+ const clientsRows=[['Клиент','Телефон','Визитов','Выполнено, ₽','Оплачено, ₽','Ожидается, ₽'].map(H),...people.map(c=>[c.name,c.phone,N(c.n),M(c.done),M(c.paid),M(c.wait)])];
+ const name='ЧИСТЯКОВ выручка '+(r.from===r.to?r.from:r.from+' – '+r.to)+'.xlsx';
+ return {name,blob:workbook([{name:'Визиты',rows:visits,widths:[12,8,8,9,9,15,24,15,34,12,17,12,26,24,18,10,14]},{name:'Итоги',rows:totals,widths:[30,12,16]},{name:'Клиенты',rows:clientsRows,widths:[26,16,10,15,15,15]}])};
+}
+async function exportXlsx(){
+ const {name,blob}=revenueFile(),file=new File([blob],name,{type:blob.type});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
+  try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}
+ }
+ const url=URL.createObjectURL(blob),a=Object.assign(document.createElement('a'),{href:url,download:name});
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Файл Excel сохранён');
+}
 el.addEventListener('input',e=>{
  const target=e.target,f=target.dataset.field;
+ if(target.id==='live')return;
  if(target.id){if(target.id==='search')search=target.value;else if(target.id==='day')day=target.value;else if(target.id==='status')status=target.value;else return;morph($('#cards'),cards());return}
  if(!f)return;
  const path=f.split('.');
@@ -918,6 +1088,10 @@ el.addEventListener('input',e=>{
   const p=state.cfg.staff[+path[1]],box=document.getElementById('staff-'+p.id);
   if(box){box.querySelector('.who').textContent=p.name;box.querySelector('.when').textContent=shiftText(p)}
  }
+});
+el.addEventListener('change',e=>{
+ if(e.target.id!=='live')return;
+ api('live',{on:e.target.checked}).then(r=>{state.live=r.live;nextEvent=Date.now()+(r.live?6000:0);liveLoop();display();toast(r.live?'Живой день включён':'Живой день выключен')}).catch(err=>toast(err.message));
 });
 el.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.staff')){const id=+d.dataset.id;if(d.open)openStaff.add(id);else openStaff.delete(id)}},true);
 async function action(key){
@@ -940,6 +1114,7 @@ async function action(key){
    document.getElementById('staff-'+id)?.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'});
   }
   if(a==='save'){state.cfg=await api('config',state.cfg);display();toast('Настройки сохранены')}
+  if(a==='export')await exportXlsx();
  }catch(e){toast(e.message)}finally{locked=false}
 }
 el.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)action(b.dataset.action)});
@@ -955,7 +1130,7 @@ const el=$('#app');
 const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]);
 const fresh=()=>({kind:'flat',service:'regular',area:50,add:{},interval:0,promo:''});
 const nonce=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-let cfg=defaultConfig,user=null,initial={},order=fresh(),code='',phone='',agree=false,promoPc=0,selection={},details={payment:'cash',saveAddress:true},page='calc',dialog='',after='profile',days=[],orders=[],latest=null,version=0,job='',off=false,filter='active',pending=false,toastTimer,ref=nonce();
+let cfg=defaultConfig,user=null,initial={},order=fresh(),code='',phone='',agree=false,promoPc=0,selection={},details={payment:'cash',saveAddress:true},page='calc',dialog='',after='profile',days=[],orders=[],latest=null,version=0,job='',off=false,filter='active',moving=null,pending=false,toastTimer,ref=nonce();
 const native=!!window.MOBILE;
 function toast(message){
   const area=$('#toast');area.textContent=message;area.className='show';
@@ -1007,7 +1182,7 @@ const perText=q=>order.interval?'за визит · '+price(q.total)+' за 4 в
 const timingTop=q=>`<span>${icon('Clock3',16)}${duration(q.minutes)}</span><span>${icon('UserRound',16)}${crewText(q.crew)}</span>`;
 function header(){
  const nav=[['calc','House','Уборка'],['orders','ClipboardList','Заказы'],['profile','UserRound','Профиль']];
- const on=a=>page===a||a==='calc'&&['slots','checkout','success'].includes(page);
+ const on=a=>page===a||a==='calc'&&['slots','checkout','success'].includes(page)||a==='orders'&&page==='move';
  return `<header><div class="bar">${brand()}<nav>${nav.map(([a,i,t])=>btn(a,icon(i,22)+'<span>'+t+'</span>',on(a)?'on':'',on(a)?'aria-current="page"':'')).join('')}</nav><span class="city">${icon('MapPin',16)}${esc(cfg.city)}</span></div></header>
  ${off?btn('reload','Нет связи · Обновить данные','notice'):initial.accepting===false?'<div class="demo">Приём новых заказов временно закрыт</div>':window.previewApi?'<div class="demo">Для теста используйте вымышленные данные</div>':''}`;
 }
@@ -1119,8 +1294,18 @@ function orderList(){
  ${row(services[v.service].name+' · '+v.area+' м²',price(v.q.cost))}<p class="hint">${esc(v.city)}, ${esc(v.address)}<br>${paymentNames[v.payment]}${v.paid?' · оплачено':''}</p>
  ${v.q.items.map(x=>'<small>'+extras[x.key][0]+' × '+x.q+'</small>').join('')}
  ${v.state==='done'?`<p>${v.rating?'Ваша оценка':'Оцените уборку'}</p><div class="stars">${[1,2,3,4,5].map(n=>btn('rate:'+v.id+':'+n,icon('Star',24),n<=v.rating?'gold':'','aria-label="Оценка '+n+'"')).join('')}</div>`:''}
- <div class="controls">${btn('repeat:'+v.id,'Повторить','secondary')}${v.state==='booked'?btn('cancel:'+v.id,'Отменить','remove'):''}</div></section>`).join(''):
+ <div class="controls">${movable(v)?btn('move:'+v.id,icon('CalendarClock',18)+'Перенести','secondary'):''}${btn('repeat:'+v.id,'Повторить','secondary')}${v.state==='booked'?btn('cancel:'+v.id,'Отменить','remove'):''}</div>
+ ${v.state==='booked'&&!movable(v)?'<p class="hint">Перенести можно не позже чем за 24 часа до начала.</p>':''}</section>`).join(''):
  `<section class="empty">${icon('CalendarDays',35)}<h2>Здесь пока пусто</h2>${btn('calc','Заказать уборку','primary')}</section>`}${contact()}</main>`;
+}
+function moveView(){
+ const v=orders.find(o=>o.id===moving.id),list=moving.days,active=list.find(d=>d.date===moving.day),ready=Number.isInteger(moving.start);
+ return `${lead(back('orders','Перенос визита')+'<p class="sub">Сейчас: <b>'+dayLabel(v.day,{weekday:'short',day:'numeric',month:'long'})+', '+clock(v.start)+'</b> · '+services[v.service].name+' · '+v.area+' м²</p>')}<main class="narrow">
+ <section><h2>Новая дата</h2><p class="hint">${v.interval?'Переносим только этот визит. Остальные визиты подписки останутся как были.':'Свободные даты на ближайшие 30 дней. Время московское.'}</p>
+ ${list.length?`<div class="dates">${list.map(d=>btn('mday:'+d.date,`<span>${dayLabel(d.date,{weekday:'short'})}</span><b>${Number(d.date.slice(-2))}</b><span>${dayLabel(d.date,{month:'short'})}</span>`,'choice',`aria-pressed="${d.date===moving.day}"`)).join('')}</div></section>
+ <section><h2>Начало уборки</h2><div class="times">${active.times.map(t=>btn('mstart:'+t,clock(t),'choice',`aria-pressed="${moving.start===t}"`)).join('')}</div>
+ <p class="hint">Длительность та же: ${duration(v.end-v.start)}, ${crewText(v.team.length)}. Стоимость не меняется.</p>`:`<div class="empty">${icon('CalendarClock',34)}<b>Свободного времени нет</b><p>Попробуйте позже или оставьте визит как есть.</p></div>`}</section>
+ ${list.length?`<div class="action">${btn('domove',(ready?'Перенести на '+dayLabel(moving.day,{day:'numeric',month:'short'})+', '+clock(moving.start):'Выберите время')+icon('ChevronRight',20),'primary',ready?'':'disabled')}</div>`:''}</main>`;
 }
 function profile(){
  return `${lead('<h1>Профиль</h1>')}<main class="narrow"><section><div class="item"><span class="tile">${icon('UserRound')}</span><div><b>${esc(user.name||'Мой аккаунт')}</b><small>${esc(user.phone)}</small></div></div>
@@ -1132,7 +1317,7 @@ function profile(){
 }
 function modal(){
  let content='';
- if(dialog==='info')content='<h2>'+services[order.service].name+'</h2><p>'+services[order.service].detail+'</p>'+row('За 1 м²',price(current().rate))+row('Минимум',price(current().min));
+ if(dialog==='info'){const sv=services[order.service];content='<h2>'+sv.name+'</h2><p class="hint">'+sv.desc+'</p><ul class="checklist">'+sv.incl.map(t=>'<li>'+icon('Check',18)+'<span>'+t+'</span></li>').join('')+(sv.excl||[]).map(t=>'<li class="no">'+icon('X',18)+'<span>Не входит: '+t[0].toLowerCase()+t.slice(1)+'</span></li>').join('')+'</ul>'+(sv.tip?'<p class="hint">'+sv.tip+'</p>':'')+row('За 1 м²',price(current().rate))+row('Минимум',price(current().min));}
  if(dialog==='promo')content='<h2>Промокод</h2>'+field('promo','Код скидки','','maxlength="25" autocapitalize="characters"')+'<p class="hint">Скидки не суммируются. Выбираем большую из двух.</p>'+btn('apply','Применить','primary');
  if(dialog==='bill')content='<h2>Ваш заказ</h2>'+lines(current())+'<div class="timing">'+timing(current())+'</div>'+(page==='calc'?promoField():'');
  if(dialog==='cancel')content='<h2>Отменить уборку?</h2><p>Освободившееся время смогут выбрать другие клиенты.</p>'+btn('confirmcancel','Отменить этот визит','secondary')+(orders.find(v=>v.id===job)?.interval?btn('allcancel','Этот и следующие визиты подписки','remove'):'');
@@ -1141,7 +1326,7 @@ function modal(){
  return content?`<div class="shade"><section role="dialog" aria-modal="true" aria-label="Подробности">${btn('close',icon('X',20),'close square','aria-label="Закрыть"')}${content}</section></div>`:'';
 }
 function render(top=false){
- const views={calc:calculator,slots:calendar,auth,checkout,success,orders:orderList,profile};
+ const views={calc:calculator,slots:calendar,auth,checkout,success,orders:orderList,profile,move:moveView};
  const shown=snapPrices(el),old=dialog?null:el.querySelector(':scope>.shade'),opening=dialog&&!el.querySelector(':scope>.shade');
  if(old)old.remove();
  document.body.className='page-'+page;
@@ -1158,7 +1343,7 @@ function go(next){
  const from=page;page=next;dialog='';
  if(from===next){render(true);return}
  const a=flow.indexOf(from),b=flow.indexOf(next);
- transit(a<0||b<0||from==='success'?'fade':b>a?'forward':'back',()=>render(true));
+ transit(next==='move'?'forward':from==='move'?'back':a<0||b<0||from==='success'?'fade':b>a?'forward':'back',()=>render(true));
 }
 const setPos=()=>{const r=$('#range');if(r)r.style.setProperty('--pos',((order.area-1)/(Number(r.max)-1)*100)+'%')};
 function paintArea(){
@@ -1246,6 +1431,16 @@ async function change(action){
     const v=orders.find(o=>o.id===+k);reset();order={kind:v.kind,service:v.service,area:v.area,interval:v.interval,add:{...v.add},promo:''};details={name:v.name,address:v.address,note:v.note,payment:v.payment,saveAddress:false};go('calc');break;
   }
   case 'cancel':job=+k;dialog='cancel';render();break;
+  case 'move':{const r=await api('moveslots',{id:+k});moving={id:+k,days:r.days,day:r.days[0]?.date};go('move');break}
+  case 'mday':moving={...moving,day:k,start:undefined};render();break;
+  case 'mstart':moving.start=+k;render();break;
+  case 'domove':{
+    if(!Number.isInteger(moving.start))throw Error('Выберите время начала');
+    try{await api('move',{id:moving.id,day:moving.day,start:moving.start})}
+    catch(e){if(e.status===400){const r=await api('moveslots',{id:moving.id});moving={id:moving.id,days:r.days,day:r.days[0]?.date};render()}throw e}
+    const when=dayLabel(moving.day,{day:'numeric',month:'long'})+', '+clock(moving.start);
+    orders=await api('visits');go('orders');toast('Визит перенесён на '+when);break;
+  }
   case 'confirmcancel':case 'allcancel':await api('visit',{id:job,action:'cancel',all:a==='allcancel'});await enter('orders');toast('Бронирование отменено');break;
   case 'rate':await api('visit',{id:+k,action:'rate',rating:+z});orders=await api('visits');render();toast('Спасибо за оценку');break;
   case 'addaddr':dialog='address';render();break;
@@ -1281,6 +1476,7 @@ el.addEventListener('click',e=>{
 window.backApp=()=>{
  if(dialog){act('close');return true}
  if(page==='calc')return false;
+ if(page==='move'){act('orders');return true}
  act(page==='checkout'||page==='auth'&&after==='checkout'?'backSlots':'calc');return true;
 };
 el.addEventListener('keydown',e=>{
