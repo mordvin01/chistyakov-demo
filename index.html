@@ -279,7 +279,35 @@ main.enter-fade{animation:.3s var(--ease) both vt-rise}
 .manager .save .primary{margin:0;box-shadow:var(--shadow)}
 .manager select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%235F6C93' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 .visit .controls .secondary:first-child{background:var(--accent);color:#fff}
-.manager .lead-stats{margin-top:8px}
+.admin-id{display:flex;align-items:center;gap:14px}
+.avatar{width:56px;height:56px;flex-shrink:0;display:grid;place-items:center;border-radius:14px;background:#fff;color:#1D3FD6;animation:pop .6s var(--ease) both}
+.lead-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:18px;padding:3px;background:rgba(0,0,0,.14);border-radius:11px}
+.lead-stats span{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--on-field-2);font-size:.8rem}
+.lead-stats b{color:#fff;font-size:1.5rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.admin-menu .svc{min-height:132px}
+.admin-menu .svc:active:not(:disabled){transform:scale(.97)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--wall);border-radius:11px}
+.stat{display:flex;flex-direction:column;gap:2px;padding:14px 12px;background:var(--tile-2);border-radius:var(--r-in);min-width:0}
+.stat.wide{grid-column:span 2}
+.stat b{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat small{color:var(--ink-2);font-size:.8rem}
+.client{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.client small{display:block;color:var(--ink-2);font-size:.84rem;margin-top:1px}
+.client a{display:inline-block;margin-top:2px;font-size:.86rem;color:var(--link);text-decoration:none}
+.client>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.staff{border-top:1px solid var(--line)}
+.staff-list h2+.staff{border-top:0}
+.staff summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;cursor:pointer;list-style:none}
+.staff summary::-webkit-details-marker{display:none}
+.staff summary .tile{width:38px;height:38px;display:grid;place-items:center;border-radius:7px;background:var(--tile-2);color:var(--link);flex-shrink:0}
+.staff summary b{display:block}
+.staff summary small{display:block;color:var(--ink-2);font-size:.84rem;margin-top:1px}
+.staff summary>svg:last-child{color:var(--ink-3);flex-shrink:0;transition:transform .32s var(--ease)}
+.staff[open] summary>svg:last-child{transform:rotate(180deg)}
+.staff-body{padding:0 0 16px}
+.staff[open] .staff-body{animation:vt-rise .32s var(--ease) both}
+.days{display:flex;flex-wrap:wrap;gap:0 16px}
+.staff-list>.link{margin-top:8px}
 body.manager-page{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .lead .link{color:#fff}
 
@@ -323,7 +351,7 @@ header .link{color:#fff}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><script>// Общий для приложения, панели и сервера расчёт стоимости и доступности.
-const kinds = {flat:'Квартира', house:'Дом', office:'Бизнес'};
+const kinds = {flat:'Квартира', house:'Дом', office:'Коммерция'};
 const services = {
   regular:{name:'Поддерживающая',desc:'Пыль, полы, кухня и санузел',detail:'Протираем открытые поверхности, моем раковины, сантехнику и полы, пылесосим, выносим мусор.',speed:24,icon:'SprayCan'},
   deep:{name:'Генеральная',desc:'Глубокая уборка всех комнат',detail:'Всё из поддерживающей уборки, а также двери, плинтусы, светильники, плитка и труднодоступные места.',speed:12,icon:'Sparkles'},
@@ -343,7 +371,16 @@ const defaultConfig = {
   weekly:15,fortnight:10,buffer:30,
   staff:[{id:1,name:'Клинер 1',active:true,start:8,end:18,days:[1,2,3,4,5],off:[]},
     {id:2,name:'Клинер 2',active:true,start:9,end:20,days:[2,3,4,5,6],off:[]},
-    {id:3,name:'Клинер 3',active:true,start:9,end:19,days:[0,1,4,5,6],off:[]}],
+    {id:3,name:'Клинер 3',active:true,start:9,end:19,days:[0,1,4,5,6],off:[]},
+    {id:4,name:'Клинер 4',active:true,start:8,end:20,days:[1,2,3,4,5,6],off:[]},
+    {id:5,name:'Клинер 5',active:true,start:9,end:18,days:[1,2,3,4,5,6],off:[]},
+    {id:6,name:'Клинер 6',active:true,start:9,end:21,days:[0,2,3,4,5,6],off:[]},
+    {id:7,name:'Клинер 7',active:true,start:8,end:17,days:[1,2,3,4,5],off:[]},
+    {id:8,name:'Клинер 8',active:true,start:9,end:20,days:[0,3,4,5,6],off:[]},
+    {id:9,name:'Клинер 9',active:true,start:8,end:18,days:[1,2,3,4,5],off:[]},
+    {id:10,name:'Клинер 10',active:true,start:9,end:19,days:[1,2,4,5,6],off:[]},
+    {id:11,name:'Клинер 11',active:true,start:8,end:20,days:[0,1,2,3,4,6],off:[]},
+    {id:12,name:'Клинер 12',active:true,start:9,end:18,days:[2,3,4,5,6],off:[]}],
   promos:[{code:'START10',discount:10,active:true}]
 };
 const price = n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
@@ -586,8 +623,8 @@ addEventListener('scroll',onScroll,{passive:true});
 
 // Только для автономного демонстрационного файла.
 let data;
-try{data=JSON.parse(localStorage.getItem('chistyakov-test-v1'))}catch{}
-function storePreview(){try{localStorage.setItem('chistyakov-test-v1',JSON.stringify(data))}catch{}}
+try{localStorage.removeItem('chistyakov-test-v1');data=JSON.parse(localStorage.getItem('chistyakov-test-v2'))}catch{}
+function storePreview(){try{localStorage.setItem('chistyakov-test-v2',JSON.stringify(data))}catch{}}
 
 // Примеры заказов для показа: создаются при первом запуске и после «Сбросить».
 function demoSeed(){
@@ -603,7 +640,10 @@ function demoSeed(){
   {off:0,at:nowMin-60,phone:'+79000000015',name:'Елена Орлова',address:'ул. Суворова, 44, кв. 19',kind:'flat',service:'deep',area:45,add:{bath:1},payment:'sbp'},
   {off:2,at:600,...anna,kind:'flat',service:'regular',area:54,interval:7,add:{},payment:'sbp',note:'Домофон 45, кот не выходит из комнаты'},
   {off:3,at:840,phone:'+79000000016',name:'Дмитрий Козлов',address:'ул. Луначарского, 3, кв. 88',kind:'flat',service:'textile',area:6,add:{},payment:'cash'},
-  {off:5,at:600,phone:'+79000000017',name:'Ольга Белова',address:'ул. Кирова, 27, кв. 12',kind:'flat',service:'regular',area:38,add:{iron:2},payment:'sbp'}
+  {off:5,at:600,phone:'+79000000017',name:'Ольга Белова',address:'ул. Кирова, 27, кв. 12',kind:'flat',service:'regular',area:38,add:{iron:2},payment:'sbp'},
+  {off:-6,at:540,paid:true,rating:5,phone:'+79000000018',name:'Коворкинг «Улей»',address:'ул. Володарского, 9, 2 этаж',kind:'office',service:'deep',area:320,add:{},payment:'sbp',note:'Пропуск на охране'},
+  {off:-10,at:780,paid:true,phone:'+79000000016',name:'Дмитрий Козлов',address:'ул. Луначарского, 3, кв. 88',kind:'flat',service:'regular',area:62,add:{fridge:1},payment:'cash'},
+  {off:6,at:600,phone:'+79000000019',name:'Сергей Павлов',address:'ул. Чкалова, 40 (частный дом)',kind:'house',service:'repair',area:260,add:{glass:6},payment:'cash'}
  ];
  for(const x of samples){
   const b={kind:x.kind,service:x.service,area:x.area,interval:x.interval||0,add:x.add,promo:'',name:x.name,address:x.address,note:x.note||'',payment:x.payment,saveAddress:true};
@@ -637,6 +677,7 @@ window.previewApi=async (route,b)=>{
  const cfg=data.cfg,phone=data.phone,user=data.people[phone];
  const busy=data.list.filter(v=>v.state!=='cancelled');
  const manager=route.startsWith('manager/');
+ if(manager&&route!=='manager/logout'&&!data.admin)throw Object.assign(Error('Войдите по номеру админа'),{status:401});
  const clone=v=>JSON.parse(JSON.stringify(v));
  const parsePhone=s=>String(s).replace(/[^0-9]/g,'').replace(/^[78](\d{10})$/,'$1');
  function calc(){
@@ -654,7 +695,10 @@ window.previewApi=async (route,b)=>{
  switch(route){
   case 'init':return {user:user?clone(user):null,cfg:clone(cfg),demo:true};
   case 'code':{
-    const p=parsePhone(b.phone);check(/^9\d{9}$/.test(p),'Введите вымышленный номер, например +7 900 000-00-01');
+    const p=parsePhone(b.phone);
+    if(p==='9999999999'){data.admin=true;storePreview();return {admin:true}}
+    check(b.agree,'Подтвердите согласие на обработку данных');
+    check(/^9\d{9}$/.test(p),'Введите вымышленный номер, например +7 900 000-00-01');
     issued={phone:'+7'+p,code:String(100000+Math.floor(Math.random()*900000))};return {demoCode:issued.code};
   }
   case 'verify':check(issued&&issued.code===b.code&&issued.phone==='+7'+parsePhone(b.phone),'Неверный код');
@@ -694,39 +738,82 @@ window.previewApi=async (route,b)=>{
     for(const p of b.promos)p.code=p.code.toUpperCase();
     data.cfg=clone({...b,version:cfg.version+1});result=clone(data.cfg);break;
   }
-  case 'manager/logout':location.hash='client';break;
+  case 'manager/logout':data.admin=false;location.hash='';break;
  }
  storePreview();return result;
 };
 
 
 function showRole(){
- if(document.getElementById?.('roleSwitch')){
+ if(document.getElementById('roleSwitch')){
    document.getElementById('roleSwitch').remove();
    document.getElementById('app').replaceWith(Object.assign(document.createElement('div'),{id:'app'}));
    document.body.className='';window.scrollTo(0,0);
  }
- const managerMode=location.hash==='#manager';
+ if(location.hash==='#admin'&&!data.admin)history.replaceState(null,'',location.pathname+location.search);
+ const adminMode=location.hash==='#admin';
  const bar=document.createElement('div');bar.id='roleSwitch';bar.className='preview-bar';
- const link=document.createElement('a');link.className='preview-switch';link.href=managerMode?'#client':'#manager';
- link.textContent=managerMode?'Демо · Вернуться к заказу уборки':'Демо · Открыть панель менеджера';
+ const note=document.createElement('span');note.className='preview-switch';
+ note.textContent=adminMode?'Демо-версия · профиль админа':'Демо-версия';
  const reset=document.createElement('button');reset.type='button';reset.className='preview-reset';reset.textContent='Сбросить';
- reset.onclick=()=>{if(confirm('Сбросить демо? Тестовые заказы удалятся, вернутся исходные примеры.')){try{localStorage.removeItem('chistyakov-test-v1')}catch{}location.reload()}};
- bar.append(link,reset);document.body.prepend(bar);
- if(managerMode){(()=>{
+ reset.onclick=()=>{if(confirm('Сбросить демо? Тестовые заказы удалятся, вернутся исходные примеры.')){try{localStorage.removeItem('chistyakov-test-v2')}catch{}location.replace(location.pathname+location.search)}};
+ bar.append(note,reset);document.body.prepend(bar);
+ if(adminMode){(()=>{
 
 const $=s=>document.querySelector(s),el=$('#app');
-let state=null,tab='visits',search='',status='open',day='',errTimer,locked=false,cancel=null;
+let state=null,view='home',period='month',search='',status='open',day='',errTimer,locked=false,cancel=null;
+const openStaff=new Set();
 const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]);
-const btn=(a,t,c='secondary')=>`<button type="button" class="${c}" data-action="${a}">${t}</button>`;
+const btn=(a,t,c='secondary',attrs='')=>`<button type="button" class="${c}" data-action="${a}" ${attrs}>${t}</button>`;
 function toast(t){const e=$('#toast');e.textContent=t;e.className='show';clearTimeout(errTimer);errTimer=setTimeout(()=>e.className='',4800)}
 async function api(route,body={}){
  if(window.previewApi)return window.previewApi('manager/'+route,body);
  const resp=await fetch('/api/manager/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const r=await resp.json();if(!resp.ok){if(resp.status===401){state=null;display()}throw Object.assign(Error(r.error),{status:resp.status})}return r;
+ const r=await resp.json();if(!resp.ok)throw Object.assign(Error(r.error),{status:resp.status});return r;
 }
 const fld=(path,label,value,type='text',attrs='')=>`<label class="field">${label}<input data-field="${path}" type="${type}" value="${esc(value)}" ${attrs}></label>`;
 const chk=(path,label,value)=>`<label class="check"><input type="checkbox" data-field="${path}" ${value?'checked':''}>${label}</label>`;
+const plural=(n,one,few,many)=>n+' '+(n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?few:many);
+const weekdays=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+function daysText(days){
+ const order=[1,2,3,4,5,6,0],on=order.map(d=>days.includes(d)),runs=[];
+ for(let i=0;i<7;i++){
+  if(!on[i])continue;let j=i;while(j+1<7&&on[j+1])j++;
+  runs.push(j-i>=2?weekdays[order[i]]+'–'+weekdays[order[j]]:order.slice(i,j+1).map(d=>weekdays[d]).join(', '));i=j;
+ }
+ return runs.join(', ')||'нет рабочих дней';
+}
+const shiftText=p=>p.start+':00–'+p.end+':00 · '+daysText(p.days);
+const live=()=>state.visits.filter(v=>v.state!=='cancelled');
+const sections={visits:['Все заказы','ClipboardList'],team:['Команда и графики','CalendarDays'],rates:['Тарифы и промокоды','Tag'],clients:['Клиенты и выручка','Wallet']};
+
+function range(){
+ const today=isoDay(moscow());
+ if(period==='today')return {from:today,to:today,label:'Сегодня, '+dayLabel(today)};
+ if(period==='week'){
+  const wd=new Date(today+'T12:00Z').getUTCDay(),from=nextDay(today,-((wd+6)%7)),to=nextDay(from,6);
+  return {from,to,label:'Неделя, '+(from.slice(0,7)===to.slice(0,7)?dayLabel(from,{day:'numeric'})+'–':dayLabel(from)+' – ')+dayLabel(to)};
+ }
+ const from=today.slice(0,8)+'01',to=nextDay(isoDay(Date.parse(from+'T00:00:00Z')+32*86400000).slice(0,8)+'01',-1),m=dayLabel(today,{month:'long'});
+ return {from,to,label:m[0].toUpperCase()+m.slice(1)};
+}
+function money(){
+ const r=range(),vs=live().filter(v=>v.day>=r.from&&v.day<=r.to),sum=a=>a.reduce((s,v)=>s+v.q.cost,0);
+ const done=vs.filter(v=>v.state==='done'),wait=vs.filter(v=>v.state!=='done');
+ return {r,done:sum(done),doneN:done.length,paid:sum(done.filter(v=>v.paid)),wait:sum(wait),waitN:wait.length};
+}
+function clients(){
+ const map=new Map();
+ for(const v of live()){
+  const c=map.get(v.phone)||{phone:v.phone,name:v.name,orders:new Set(),sum:0,last:'',next:''};
+  c.orders.add(v.bid);
+  if(v.state==='done'){c.sum+=v.q.cost;if(v.day>c.last){c.last=v.day;c.name=v.name||c.name}}
+  else if(!c.next||v.day<c.next)c.next=v.day;
+  map.set(v.phone,c);
+ }
+ return [...map.values()].sort((a,b)=>b.sum-a.sum||a.name.localeCompare(b.name,'ru'));
+}
+
 function rates(){
  const c=state.cfg;
  return `<section><h2>Компания</h2><div class="grid">${fld('city','Город',c.city)}${fld('phone','Телефон для связи',c.phone,'tel','placeholder="+7 …"')}</div></section>
@@ -737,16 +824,19 @@ function rates(){
  <h3>Скидки на 4 визита, %</h3><div class="grid">${fld('weekly','Еженедельно',c.weekly,'number')}${fld('fortnight','Раз в две недели',c.fortnight,'number')}</div></section>
  <section><h2>Промокоды</h2><p class="hint">Один раз на клиента. Не суммируются со скидкой подписки.</p>
  ${c.promos.map((p,i)=>`<div class="tariff">${fld('promos.'+i+'.code','Код',p.code)}${fld('promos.'+i+'.discount','Скидка, %',p.discount,'number')}${chk('promos.'+i+'.active','Активен',p.active)}</div>`).join('')}
- ${btn('addpromo','Добавить код','link')}</section>`;
+ ${btn('addpromo',icon('Plus',18)+'Добавить код','link')}</section>`;
 }
 function team(){
  const c=state.cfg;
- return `<section><h2>Расписание</h2><p class="hint">Время московское. Укажите рабочие дни и часы каждого исполнителя. Изменения не могут нарушать принятые бронирования.</p>
- ${fld('buffer','Перерыв между выездами, мин',c.buffer,'number')}</section>`+
- c.staff.map((p,i)=>`<section><div class="grid">${fld('staff.'+i+'.name','Имя',p.name)}${chk('staff.'+i+'.active','Принимает заказы',p.active)}</div>
+ return `<section><h2>Общие настройки</h2><p class="hint">Время московское. Изменения не могут нарушать принятые бронирования.</p>
+ ${fld('buffer','Перерыв между выездами, мин',c.buffer,'number')}</section>
+ <section class="staff-list"><h2>Клинеры</h2>`+
+ c.staff.map((p,i)=>`<details class="staff" id="staff-${p.id}" data-id="${p.id}" ${openStaff.has(p.id)?'open':''}><summary><span class="tile">${icon('UserRound',20)}</span><span class="grow"><b class="who">${esc(p.name)}</b><small class="when">${shiftText(p)}</small></span>${p.active?'':'<span class="state s-cancelled">Пауза</span>'}${icon('ChevronDown',18)}</summary>
+ <div class="staff-body"><div class="grid">${fld('staff.'+i+'.name','Имя',p.name)}${chk('staff.'+i+'.active','Принимает заказы',p.active)}</div>
  <div class="grid">${fld('staff.'+i+'.start','Начало смены, ч',p.start,'number')}${fld('staff.'+i+'.end','Конец смены, ч',p.end,'number')}</div>
- <div class="controls">${[1,2,3,4,5,6,0].map((d,j)=>chk('days.'+i+'.'+d,['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][j],p.days.includes(d))).join('')}</div>
- ${fld('staff.'+i+'.off','Исключить даты через запятую',p.off.join(', '),'text','placeholder="2027-01-01, 2027-01-03"')}</section>`).join('')+btn('addstaff',icon('Plus')+'Добавить клинера','link');
+ <div class="controls days">${[1,2,3,4,5,6,0].map(d=>chk('days.'+i+'.'+d,weekdays[d],p.days.includes(d))).join('')}</div>
+ ${fld('staff.'+i+'.off','Исключить даты через запятую',p.off.join(', '),'text','placeholder="2027-01-01, 2027-01-03"')}</div></details>`).join('')+
+ btn('addstaff',icon('Plus',18)+'Добавить клинера','link')+'</section>';
 }
 function cards(){
  const rows=state.visits.filter(v=>(!day||v.day===day)&&(status==='all'||(status==='open'?['progress','booked'].includes(v.state):status===v.state))&&
@@ -770,14 +860,47 @@ function visitsPanel(){
  <label class="field">Статус<select id="status">${Object.entries({open:'Активные',all:'Все',...statuses}).map(([k,v])=>'<option value="'+k+'" '+(status===k?'selected':'')+'>'+v+'</option>').join('')}</select></label></div>
  <div class="controls">${btn('today','Сегодня','link')}${btn('clear','Все даты','link')}${btn('refresh',icon('RefreshCw',17)+'Обновить','link')}</div></section><div id="cards">${cards()}</div>`;
 }
+function revenue(){
+ const m=money(),list=clients(),visits=n=>plural(n,'визит','визита','визитов');
+ return `<section><h2>${m.r.label}</h2><div class="stats">
+ <div class="stat"><small>Выполнено</small><b id="m-done" data-tween data-v="${m.done}">${price(m.done)}</b><small>${visits(m.doneN)}</small></div>
+ <div class="stat"><small>Оплачено</small><b id="m-paid" data-tween data-v="${m.paid}">${price(m.paid)}</b><small>${m.done>m.paid?'не оплачено '+price(m.done-m.paid):'всё оплачено'}</small></div>
+ <div class="stat wide"><small>Ожидается по бронированиям</small><b id="m-wait" data-tween data-v="${m.wait}">${price(m.wait)}</b><small>${visits(m.waitN)}</small></div></div></section>
+ <section><h2>Клиенты · ${list.length}</h2><p class="hint">Сумма — по выполненным визитам за всё время.</p>
+ ${list.map(c=>`<div class="client"><div class="grow"><b>${esc(c.name)}</b><small>${plural(c.orders.size,'заказ','заказа','заказов')}${c.next?' · ближайший '+dayLabel(c.next,{day:'numeric',month:'short'}):c.last?' · последний '+dayLabel(c.last,{day:'numeric',month:'short'}):''}</small><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></div><b>${price(c.sum)}</b></div>`).join('')}</section>`;
+}
+const backLead=(title,extra='')=>`<div class="lead"><div class="wrap"><div class="back">${btn('home',icon('ChevronLeft'),'square','aria-label="Назад"')}<h1>${title}</h1></div>${extra}</div></div>`;
+const save=()=>'<div class="save">'+btn('save','Сохранить изменения','primary')+'</div>';
+const views={
+ home(){
+  const vs=live(),today=isoDay(moscow()),wd=new Date(today+'T12:00Z').getUTCDay();
+  const active=vs.filter(v=>['booked','progress'].includes(v.state)).length,staff=state.cfg.staff.filter(p=>p.active);
+  const tiles=[['visits','Статусы, оплата, отмена',plural(active,'активный','активных','активных')],
+   ['team','Смены, рабочие дни, выходные',plural(staff.length,'клинер','клинера','клинеров')],
+   ['rates','Цены, скидки, допуслуги',plural(state.cfg.promos.filter(p=>p.active).length,'промокод','промокода','промокодов')],
+   ['clients','Кто заказывает и на сколько',plural(clients().length,'клиент','клиента','клиентов')]];
+  return `<div class="lead"><div class="wrap"><div class="admin-id"><span class="avatar">${icon('ShieldCheck',28)}</span><div class="grow"><h1>Профиль админа</h1><p class="sub">+7 999 999-99-99 · ${esc(state.cfg.city)}</p></div></div>
+  <div class="lead-stats"><span><b>${vs.filter(v=>v.day===today).length}</b>сегодня</span><span><b>${vs.filter(v=>v.state==='progress').length}</b>в работе</span><span><b>${vs.filter(v=>v.state==='booked').length}</b>впереди</span></div></div></div>
+  <main class="manager"><section><h2>Меню админа</h2><div class="services admin-menu">${tiles.map(([a,d,n])=>btn('go:'+a,icon(sections[a][1],22)+'<b>'+sections[a][0]+'</b><small>'+d+'</small><strong>'+n+'</strong>','svc')).join('')}</div></section>
+  <section><h2>Сегодня по графику</h2><p class="hint">${plural(staff.filter(p=>p.days.includes(wd)&&!p.off.includes(today)).length,'клинер','клинера','клинеров')} из ${staff.length}</p></section></main>`;
+ },
+ visits:()=>backLead('Все заказы','<p class="sub">'+plural(live().length,'визит','визита','визитов')+' без отменённых</p>')+'<main class="manager">'+visitsPanel()+'</main>',
+ team:()=>backLead('Команда и графики','<p class="sub">'+plural(state.cfg.staff.filter(p=>p.active).length,'клинер принимает','клинера принимают','клинеров принимают')+' заказы</p>')+'<main class="manager">'+team()+save()+'</main>',
+ rates:()=>backLead('Тарифы и промокоды')+'<main class="manager">'+rates()+save()+'</main>',
+ clients:()=>backLead('Клиенты и выручка',`<div class="segment">${[['today','Сегодня'],['week','Неделя'],['month','Месяц']].map(([k,t])=>btn('period:'+k,t,'','aria-pressed="'+(period===k)+'"')).join('')}</div>`)+'<main class="manager">'+revenue()+'</main>'
+};
 function display(){
  document.body.className='manager-page';
- const head='<header><div class="bar"><div class="brand">'+markSVG+'<b>ЧИСТЯКОВ</b></div>'+(state?btn('logout','Выйти','link'):'')+'</div></header>';
- if(!state){morph(el,head+'<div class="lead"><div class="wrap"><h1>Панель менеджера</h1></div></div><main class="narrow"><section><label class="field">Ключ доступа<input type="password" id="key" autocomplete="current-password"></label>'+btn('login','Войти','primary')+'</section></main>');return}
- const today=isoDay(moscow()),vs=state.visits.filter(v=>v.state!=='cancelled');
- const stats=vs.filter(v=>v.day===today).length+' сегодня · '+vs.filter(v=>v.state==='progress').length+' в работе · '+vs.filter(v=>v.state==='booked').length+' впереди';
- morph(el,head+`<div class="lead"><div class="wrap"><h1>Панель менеджера</h1><p class="sub">Визиты: ${stats}</p><div class="segment">${[['visits','Заказы'],['team','Команда'],['rates','Тарифы']].map(([a,t])=>'<button type="button" data-action="'+a+'" aria-pressed="'+(a===tab)+'">'+t+'</button>').join('')}</div></div></div>
- <main class="manager">${tab==='visits'?visitsPanel():(tab==='team'?team():rates())+'<div class="save">'+btn('save','Сохранить изменения','primary')+'</div>'}</main>`);
+ const head='<header><div class="bar"><div class="brand">'+markSVG+'<b>ЧИСТЯКОВ</b></div>'+(state?btn('logout',icon('LogOut',18)+'Выйти','link'):'')+'</div></header>';
+ if(!state){morph(el,head+'<div class="lead"><div class="wrap"><h1>Профиль админа</h1><p class="sub">Войдите по номеру админа на экране входа.</p></div></div><main class="narrow"><section>'+btn('client','Открыть приложение','primary')+'</section></main>');return}
+ const shown=snapPrices(el);
+ morph(el,head+views[view]());
+ tweenPrices(el,shown);
+}
+function go(next){
+ if(next===view)return;
+ cancel=null;
+ transit(next==='home'?'back':'forward',()=>{view=next;display();window.scrollTo(0,0)});
 }
 async function refresh(){state=await api('data');cancel=null;display()}
 el.addEventListener('input',e=>{
@@ -786,43 +909,45 @@ el.addEventListener('input',e=>{
  if(!f)return;
  const path=f.split('.');
  if(path[0]==='days'){
-  const p=state.cfg.staff[+path[1]],d=+path[2];p.days=p.days.filter(x=>x!==d);if(target.checked)p.days.push(d);return;
+  const p=state.cfg.staff[+path[1]],d=+path[2];p.days=p.days.filter(x=>x!==d);if(target.checked)p.days.push(d);
+ }else{
+  const last=path.pop(),base=path.reduce((v,k)=>v[k],state.cfg);
+  base[last]=last==='off'?target.value.split(',').map(d=>d.trim()).filter(Boolean):target.type==='checkbox'?target.checked:target.type==='number'?target.valueAsNumber:target.value;
  }
- const last=path.pop(),base=path.reduce((v,k)=>v[k],state.cfg);
- base[last]=last==='off'?target.value.split(',').map(d=>d.trim()).filter(Boolean):target.type==='checkbox'?target.checked:target.type==='number'?target.valueAsNumber:target.value;
+ if(path[0]==='staff'||path[0]==='days'){
+  const p=state.cfg.staff[+path[1]],box=document.getElementById('staff-'+p.id);
+  if(box){box.querySelector('.who').textContent=p.name;box.querySelector('.when').textContent=shiftText(p)}
+ }
 });
+el.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.staff')){const id=+d.dataset.id;if(d.open)openStaff.add(id);else openStaff.delete(id)}},true);
 async function action(key){
  if(locked)return;locked=true;
  try{
   const [a,k]=key.split(':');
-  if(a==='login'){await api('login',{key:$('#key').value});await refresh()}
-  if(a==='logout'){await api('logout');state=null;display()}
-  if(['visits','team','rates'].includes(a)){tab=a;transit('fade',()=>{display();window.scrollTo(0,0)})}
+  if(a==='go')go(k);
+  if(a==='home')go('home');
+  if(a==='client')location.hash='';
+  if(a==='period'){period=k;display()}
+  if(a==='logout')await api('logout');
   if(a==='refresh')await refresh();
   if(a==='clear'||a==='today'){day=a==='today'?isoDay(moscow()):'';display()}
   if(a==='ask'||a==='keep'){cancel=a==='ask'?+k:null;display()}
   if(['progress','done','cancel','paid'].includes(a)){await api('visit',{id:+k,action:a});await refresh();toast('Заказ обновлён')}
   if(a==='addpromo'){state.cfg.promos.push({code:'',discount:10,active:true});display()}
-  if(a==='addstaff'){const id=Math.max(0,...state.cfg.staff.map(p=>p.id))+1;state.cfg.staff.push({id,name:'Клинер '+id,start:9,end:18,days:[1,2,3,4,5],off:[],active:true});display()}
+  if(a==='addstaff'){
+   const id=Math.max(0,...state.cfg.staff.map(p=>p.id))+1;
+   state.cfg.staff.push({id,name:'Клинер '+id,start:9,end:18,days:[1,2,3,4,5],off:[],active:true});openStaff.add(id);display();
+   document.getElementById('staff-'+id)?.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'center'});
+  }
   if(a==='save'){state.cfg=await api('config',state.cfg);display();toast('Настройки сохранены')}
  }catch(e){toast(e.message)}finally{locked=false}
 }
 el.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)action(b.dataset.action)});
-el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='key')action('login')});
-refresh().catch(e=>{if(e.status!==401)toast(e.message)});
-
-// Список меняется независимо от незавершённых правок тарифов и графика.
-if(!window.previewApi)setInterval(async()=>{
- if(document.hidden||!state||tab!=='visits'||locked||cancel!==null)return;
- const displayed=state;
- try{
-  const fresh=await api('updates');
-  if(state!==displayed||tab!=='visits'||locked||cancel!==null)return;
-  if(fresh.visits.some(v=>!state.visits.some(old=>old.id===v.id)))toast('Поступил новый заказ');
-  state.visits=fresh.visits;
-  morph($('#cards'),cards());
- }catch(e){if(e.status!==401)toast('Не удалось обновить список заказов')}
-},30000);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view!=='home'&&el.isConnected)go('home')});
+refresh().then(()=>{
+ const m=el.querySelector('main');
+ if(m&&!reduceMotion()){m.classList.add('enter-fade');m.addEventListener('animationend',()=>m.classList.remove('enter-fade'),{once:true})}
+}).catch(e=>{state=null;display();if(e.status!==401)toast(e.message)});
 })()}else{(()=>{
 
 const $=s=>document.querySelector(s);
@@ -915,7 +1040,7 @@ function calculator(){
  return `${priceLead()}${pricebar()}<main class="wrap"><div class="columns"><div class="panel">
  <section><h2>Что убираем?</h2><div class="segment">${Object.entries(kinds).map(([k,t],i)=>btn('kind:'+k,icon(['Building','House','Building2'][i],19)+'<span>'+t+'</span>','',radio('kind',k))).join('')}</div>
  <div class="area"><b>${label}</b><div class="counter">${btn('less',icon('Minus',18),'','aria-label="Уменьшить площадь"')}<label><input id="area" aria-label="Площадь в квадратных метрах" type="text" inputmode="numeric" value="${order.area}" maxlength="4"> м²</label>${btn('more',icon('Plus',18),'','aria-label="Увеличить площадь"')}</div></div>
- <input id="range" aria-label="Выбор площади" type="range" min="1" max="${Math.max(order.service==='windows'||order.service==='textile'?60:200,order.area)}" step="1" value="${order.area}"></section>
+ <input id="range" aria-label="Выбор площади" type="range" min="1" max="${Math.max(order.service==='windows'||order.service==='textile'?60:500,order.area)}" step="1" value="${order.area}"></section>
  <section><h2>Вид уборки</h2><div class="services">${Object.entries(services).map(([k,v])=>btn('service:'+k,`${icon(v.icon,22)}<b>${v.name}</b><small>${v.desc}</small><strong>${cfg.rates[k]} ₽/м²</strong>`,'svc',radio('service',k))).join('')}</div>
  ${btn('info',icon('Info',16)+'Что входит в уборку?','infolink')}</section>
  ${frequency()}<section><h2>Дополнительные услуги</h2><div class="extras">${extraRows()}</div></section>
@@ -1048,7 +1173,7 @@ function paintArea(){
 function setArea(n,typing=false){
  order.area=Math.min(2000,Math.max(1,Math.round(Number(n)||1)));
  if(!typing)$('#area').value=order.area;
- const r=$('#range');r.max=Math.max(['textile','windows'].includes(order.service)?60:200,order.area);r.value=order.area;
+ const r=$('#range');r.max=Math.max(['textile','windows'].includes(order.service)?60:500,order.area);r.value=order.area;
  paintArea();ref=nonce();
 }
 function reset(){
@@ -1098,8 +1223,9 @@ async function change(action){
   case 'continue':if(!Number.isInteger(selection.start))throw Error('Выберите время начала уборки');await enter('checkout');break;
   case 'newphone':code='';render();break;
   case 'send':{
-    if(!agree)throw Error('Подтвердите согласие на обработку данных');
-    const r=await api('code',{phone,agree});code=r.demoCode||'sent';render();$('#otp').focus();break;
+    const r=await api('code',{phone,agree});
+    if(r.admin){location.hash='admin';break}
+    code=r.demoCode||'sent';render();$('#otp').focus();break;
   }
   case 'verify':{
     const otp=$('#otp').value.trim();if(!/^\d{6}$/.test(otp))throw Error('Введите 6 цифр из СМС');
