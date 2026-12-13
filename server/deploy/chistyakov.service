@@ -1,0 +1,23 @@
+[Unit]
+Description=ЧИСТЯКОВ: запись на уборку
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=chistyakov
+Group=chistyakov
+WorkingDirectory=/opt/chistyakov/app/server
+ExecStart=/usr/bin/python3 -m chistyakov
+Restart=on-failure
+RestartSec=3
+# Код 2 — ошибка в настройках: не перезапускать по кругу, а ждать исправления
+RestartPreventExitStatus=2
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/chistyakov/app/server/data
+
+[Install]
+WantedBy=multi-user.target

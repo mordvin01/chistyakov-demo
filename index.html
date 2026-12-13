@@ -648,9 +648,11 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true});
 
+// На своём сервере страница помечена <meta name="chistyakov-server">: запросы уходят на /api.
+const SERVER=!!document.querySelector('meta[name="chistyakov-server"]');
 // Только для автономного демонстрационного файла.
 let data;
-try{localStorage.removeItem('chistyakov-test-v1');data=JSON.parse(localStorage.getItem('chistyakov-test-v2'))}catch{}
+if(!SERVER)try{localStorage.removeItem('chistyakov-test-v1');data=JSON.parse(localStorage.getItem('chistyakov-test-v2'))}catch{}
 function storePreview(){try{localStorage.setItem('chistyakov-test-v2',JSON.stringify(data))}catch{}}
 
 // Примеры заказов для показа: создаются при первом запуске и после «Сбросить».
@@ -698,7 +700,7 @@ function demoSeed(){
  }catch(e){return {cfg:{...defaultConfig,version:1},people:{},phone:'',list:[],seq:0}}
  return d;
 }
-if(!data){data=demoSeed();storePreview()}
+if(!SERVER&&!data){data=demoSeed();storePreview()}
 let issued;
 // «Онлайн-мониторинг»: уборки сами меняют статус по московскому времени.
 function advanceClock(){
@@ -714,7 +716,7 @@ function advanceClock(){
 const livePeople=[['Наталья Егорова','ул. Гагарина, 11, кв. 5','flat'],['Павел Сорокин','ул. Карла Маркса, 4, кв. 31','flat'],['Ксения Лебедева','ул. Плеханова, 18, кв. 70','flat'],
  ['Кафе «Ромашка»','ул. Ленина, 2','office'],['Артём Николаев','ул. Терновского, 162, кв. 9','flat'],['Салон «Лён»','ул. Московская, 70, офис 3','office'],
  ['Виктория Морозова','ул. Садовая, 14 (частный дом)','house'],['Андрей Фёдоров','ул. Строителей, 27, кв. 112','flat'],['Юлия Попова','ул. Ставского, 9, кв. 41','flat'],['ИП Захаров, склад','ул. Аустрина, 160','office']];
-window.previewApi=async (route,b)=>{
+if(!SERVER)window.previewApi=async (route,b)=>{
  if(data.live&&advanceClock())storePreview();
  const cfg=data.cfg,phone=data.phone,user=data.people[phone];
  const busy=data.list.filter(v=>v.state!=='cancelled');
@@ -816,20 +818,22 @@ window.previewApi=async (route,b)=>{
 };
 
 
+let roleShown=false;
 function showRole(){
- if(document.getElementById('roleSwitch')){
-   document.getElementById('roleSwitch').remove();
+ if(roleShown){
+   document.getElementById('roleSwitch')?.remove();
    document.getElementById('app').replaceWith(Object.assign(document.createElement('div'),{id:'app'}));
    document.body.className='';window.scrollTo(0,0);
  }
- if(location.hash==='#admin'&&!data.admin)history.replaceState(null,'',location.pathname+location.search);
+ roleShown=true;
+ if(location.hash==='#admin'&&!SERVER&&!data.admin)history.replaceState(null,'',location.pathname+location.search);
  const adminMode=location.hash==='#admin';
- const bar=document.createElement('div');bar.id='roleSwitch';bar.className='preview-bar';
+ if(!SERVER){const bar=document.createElement('div');bar.id='roleSwitch';bar.className='preview-bar';
  const note=document.createElement('span');note.className='preview-switch';
  note.textContent=adminMode?'Демо-версия · профиль админа':'Демо-версия';
  const reset=document.createElement('button');reset.type='button';reset.className='preview-reset';reset.textContent='Сбросить';
  reset.onclick=()=>{if(confirm('Сбросить демо? Тестовые заказы удалятся, вернутся исходные примеры.')){try{localStorage.removeItem('chistyakov-test-v2')}catch{}location.replace(location.pathname+location.search)}};
- bar.append(note,reset);document.body.prepend(bar);
+ bar.append(note,reset);document.body.prepend(bar)}
  if(adminMode){(()=>{
 
 const $=s=>document.querySelector(s),el=$('#app');
@@ -953,10 +957,10 @@ const views={
    ['team','Смены, рабочие дни, выходные',plural(staff.length,'клинер','клинера','клинеров')],
    ['rates','Цены, скидки, допуслуги',plural(state.cfg.promos.filter(p=>p.active).length,'промокод','промокода','промокодов')],
    ['clients','Кто заказывает и на сколько',plural(clients().length,'клиент','клиента','клиентов')]];
-  return `<div class="lead"><div class="wrap"><div class="admin-id"><span class="avatar">${icon('ShieldCheck',28)}</span><div class="grow"><h1>Профиль админа</h1><p class="sub">+7 999 999-99-99 · ${esc(state.cfg.city)}</p></div></div>
+  return `<div class="lead"><div class="wrap"><div class="admin-id"><span class="avatar">${icon('ShieldCheck',28)}</span><div class="grow"><h1>Профиль админа</h1><p class="sub">${esc(state.me||'+7 999 999-99-99')} · ${esc(state.cfg.city)}</p></div></div>
   <div class="lead-stats"><span><b data-bump>${vs.filter(v=>v.day===today).length}</b>сегодня</span><span><b data-bump>${vs.filter(v=>v.state==='progress').length}</b>в работе</span><span><b data-bump>${vs.filter(v=>v.state==='booked').length}</b>впереди</span></div></div></div>
   <main class="manager"><section><h2>Меню админа</h2><div class="services admin-menu">${tiles.map(([a,d,n])=>btn('go:'+a,icon(sections[a][1],22)+'<b>'+sections[a][0]+'</b><small>'+d+'</small><strong>'+n+'</strong>','svc')).join('')}</div></section>
-  <section><label class="switch-row"><span class="grow"><b>Онлайн-мониторинг</b></span><input type="checkbox" role="switch" id="live" aria-label="Онлайн-мониторинг" ${state.live?'checked':''}></label></section>
+  ${state.demo?`<section><label class="switch-row"><span class="grow"><b>Онлайн-мониторинг</b></span><input type="checkbox" role="switch" id="live" aria-label="Онлайн-мониторинг" ${state.live?'checked':''}></label></section>`:''}
   <section><h2>Сегодня по графику</h2><p class="hint">${plural(staff.filter(p=>p.days.includes(wd)&&!p.off.includes(today)).length,'клинер','клинера','клинеров')} из ${staff.length}</p></section></main>`;
  },
  visits:()=>backLead('Все заказы','<p class="sub">'+plural(live().length,'визит','визита','визитов')+' без отменённых</p>')+'<main class="manager">'+visitsPanel()+'</main>',
@@ -1105,7 +1109,7 @@ async function action(key){
   if(a==='home')go('home');
   if(a==='client')location.hash='';
   if(a==='period'){period=k;display()}
-  if(a==='logout')await api('logout');
+  if(a==='logout'){await api('logout');location.hash=''}
   if(a==='refresh')await refresh();
   if(a==='clear'||a==='today'){day=a==='today'?isoDay(moscow()):'';display()}
   if(a==='ask'||a==='keep'){cancel=a==='ask'?+k:null;display()}
@@ -1417,7 +1421,7 @@ async function change(action){
   }
   case 'verify':{
     const otp=$('#otp').value.trim();if(!/^\d{6}$/.test(otp))throw Error('Введите 6 цифр из СМС');
-    await api('verify',{phone,code:otp});code='';await sync();await enter(after);break;
+    const r=await api('verify',{phone,code:otp});code='';if(r.admin){location.hash='admin';break}await sync();await enter(after);break;
   }
   case 'use':details.address=user.addresses[+k];render();break;
   case 'pay':details.payment=k;render();break;

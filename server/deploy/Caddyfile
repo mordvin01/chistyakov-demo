@@ -1,0 +1,6 @@
+# Замените example.ru на свой домен. Caddy сам получит и продлит сертификат HTTPS.
+example.ru {
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:8080
+}

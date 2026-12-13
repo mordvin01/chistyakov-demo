@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сверка расчётов: приложение и сервер</title>
+<style>
+ body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#15192b}
+ .ok{color:#127a43}.bad{color:#b3261e}pre{white-space:pre-wrap;background:#f3f5fb;padding:.75rem;border-radius:8px;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>Сверка расчётов</h1>
+<p>Страница берёт расчёт цены и свободного времени из <code>index.html</code> и сравнивает его с образцами,
+которые посчитал сервер (<code>tests/fixtures/parity.json</code>). Откройте её через локальный веб-сервер
+из корня проекта, например <code>python3 -m http.server</code>, адрес <code>/server/tests/parity.html</code>.</p>
+<p id="result">Считаю…</p>
+<pre id="details" hidden></pre>
+<script>
+(async () => {
+  const out = document.getElementById('result'), details = document.getElementById('details');
+  try {
+    const html = await (await fetch('../../index.html', {cache: 'no-store'})).text();
+    const from = html.indexOf('<script>') + 8, to = html.indexOf('// Lucide icons');
+    if (from < 8 || to < from) throw new Error('В index.html не найден блок расчётов');
+    const core = new Function(html.slice(from, to) + '\nreturn {quote, findSlots};')();
+    const cases = await (await fetch('fixtures/parity.json', {cache: 'no-store'})).json();
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const index = list => list;  // findSlots в приложении принимает обычный список
+    const bad = [];
+    cases.quote.forEach((c, i) => {
+      let got;
+      try { got = {q: core.quote(c.order, cases.configs[c.cfg], c.promo)} } catch (e) { got = {error: e.message} }
+      if (!same(got, c.out)) bad.push('Цена №' + (i + 1) + '\nзаказ: ' + JSON.stringify(c.order) + '\nприложение: ' + JSON.stringify(got) + '\nсервер: ' + JSON.stringify(c.out));
+    });
+    cases.slots.forEach((c, i) => {
+      const got = core.findSlots(cases.configs[c.cfg], index(c.busy), c.q, c.interval, c.now);
+      if (!same(got, c.out)) bad.push('Расписание №' + (i + 1) + ': приложение нашло ' + got.length + ' дн., сервер — ' + c.out.length);
+    });
+    const total = cases.quote.length + cases.slots.length;
+    out.className = bad.length ? 'bad' : 'ok';
+    out.textContent = bad.length ? 'Расхождений: ' + bad.length + ' из ' + total : 'Совпадает: ' + total + ' из ' + total;
+    if (bad.length) { details.hidden = false; details.textContent = bad.join('\n\n') }
+    window.parity = {total, bad: bad.length};
+  } catch (e) {
+    out.className = 'bad'; out.textContent = 'Не удалось сверить: ' + e.message;
+    window.parity = {error: e.message};
+  }
+})();
+</script>
+</body>
+</html>

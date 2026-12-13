@@ -1,6 +1,6 @@
 // Офлайн-режим: приложение открывается из кэша, а свежая версия
 // скачивается в фоне и появляется при следующем запуске.
-const CACHE = 'chistyakov-v5';
+const CACHE = 'chistyakov-v6';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/mark.svg'];
 
