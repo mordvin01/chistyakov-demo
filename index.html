@@ -747,7 +747,7 @@ if(!SERVER)window.previewApi=async (route,b)=>{
     const p=parsePhone(b.phone);
     if(p==='9999999999'){data.admin=true;storePreview();return {admin:true}}
     check(b.agree,'Подтвердите согласие на обработку данных');
-    check(/^9\d{9}$/.test(p),'Введите вымышленный номер, например +7 900 000-00-01');
+    check(/^9\d{9}$/.test(p),'Введите номер мобильного: +7 9XX XXX-XX-XX');
     issued={phone:'+7'+p,code:String(100000+Math.floor(Math.random()*900000))};return {demoCode:issued.code};
   }
   case 'verify':check(issued&&issued.code===b.code&&issued.phone==='+7'+parsePhone(b.phone),'Неверный код');
@@ -1200,7 +1200,7 @@ function header(){
  const nav=[['calc','House','Уборка'],['orders','ClipboardList','Заказы'],['profile','UserRound','Профиль']];
  const on=a=>page===a||a==='calc'&&['slots','checkout','success'].includes(page)||a==='orders'&&page==='move';
  return `<header><div class="bar">${brand()}<nav>${nav.map(([a,i,t])=>btn(a,icon(i,22)+'<span>'+t+'</span>',on(a)?'on':'',on(a)?'aria-current="page"':'')).join('')}</nav><span class="city">${icon('MapPin',16)}${esc(cfg.city)}</span></div></header>
- ${off?btn('reload','Нет связи · Обновить данные','notice'):initial.accepting===false?'<div class="demo">Приём новых заказов временно закрыт</div>':window.previewApi?'<div class="demo">Для теста используйте вымышленные данные</div>':''}`;
+ ${off?btn('reload','Нет связи · Обновить данные','notice'):initial.accepting===false?'<div class="demo">Приём новых заказов временно закрыт</div>':''}`;
 }
 function priceLead(){
  const q=current();
@@ -1507,14 +1507,18 @@ launch();
 })()}
  }
  window.addEventListener('hashchange',showRole);showRole();
-// Обновления. При запуске страница берётся из сети (см. sw.js). Если приложение вернули
-// из фона, а за это время вышла новая версия, она откроется сама, когда человек ничего
-// не заполняет, а иначе сверху появится кнопка «Обновить». BUILD совпадает с CACHE в sw.js.
-const BUILD='chistyakov-v7';
+// Обновления. При запуске страница берётся из сети (см. sw.js). Пока приложение открыто,
+// оно проверяет новую версию раз в минуту, при возвращении из фона и при появлении сети.
+// Новая версия открывается сама, если человек после запуска или возвращения в приложение
+// ещё ничего не нажимал и ничего не заполняет. Иначе сверху появляется кнопка «Обновить»,
+// чтобы страница не перезагрузилась под рукой. BUILD совпадает с CACHE в sw.js.
+const BUILD='chistyakov-v8';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
  const sw=navigator.serviceWorker;
+ let idle=true;
+ for(const type of ['pointerdown','keydown','wheel'])addEventListener(type,()=>{idle=false},{capture:true,passive:true});
  const offer=()=>{
-  if(document.visibilityState==='hidden'||!window.appBusy?.()){location.reload();return}
+  if(document.visibilityState==='hidden'||idle&&!window.appBusy?.()){location.reload();return}
   if(document.getElementById('update'))return;
   const bar=Object.assign(document.createElement('div'),{id:'update',role:'status'});
   bar.innerHTML='<span>Вышла новая версия</span><button type="button">Обновить</button>';
@@ -1523,7 +1527,15 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
  };
  sw.addEventListener('message',e=>{if(!e.data?.build)return;e.ports[0]?.postMessage(BUILD);if(e.data.build!==BUILD)offer()});
  sw.register('sw.js',{updateViaCache:'none'}).then(reg=>{
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  const look=()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})};
+  document.addEventListener('visibilitychange',()=>{
+   if(document.visibilityState!=='visible')return;
+   idle=true;
+   if(document.getElementById('update')&&!window.appBusy?.()){location.reload();return}
+   look();
+  });
+  addEventListener('online',look);
+  setInterval(look,60000);
  }).catch(()=>{});
 }</script><!-- ISC License
 

@@ -3,7 +3,7 @@
 // Без сети или при очень медленной сети открывается сохранённая копия.
 // Иконки и манифест берём из кэша и обновляем в фоне.
 // CACHE совпадает с BUILD в index.html: меняйте их вместе при каждой публикации.
-const CACHE = 'chistyakov-v7';
+const CACHE = 'chistyakov-v8';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/mark.svg'];
 const WAIT = 4000;
